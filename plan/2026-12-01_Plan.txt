@@ -22,7 +22,7 @@ Level (QQQ/NDX, nach Prioritaet):
   - QQQ 659 (put_wall, -43 Mio)
   - NDX 26717.1 (gamma_flip, +0 Mio)
   - QQQ 666.5 (cluster DEX, +352 Mio)
-  - QQQ 667 (poi, +198 Mio)
+  - QQQ 668 (poi, +692 Mio)
   - QQQ 670 (poi, +76 Mio)
   - QQQ 655 (vortages_pivot, -57 Mio)
   - QQQ 661 (abgelehnt, +13 Mio)
@@ -46,7 +46,7 @@ LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handel
   QQQ:
         676.17  Implied oben 676.17
         670.00  POI 670 (+76 Mio)
-        667.00  POI 667 (+198 Mio)
+        668.00  POI 668 (+692 Mio)
         666.50  CLUSTER 666.5 (+352 Mio, DEX)
         665.00  MVC/CALL_WALL 665 (+176 Mio, compounded DEX) | Range oben 665
         661.00  ABGELEHNT 661 (+13 Mio)
