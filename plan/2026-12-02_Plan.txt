@@ -36,7 +36,6 @@ Hinweis: QQQ: Echtzeit-Ketten von tastytrade statt verzoegerter CBOE-Ketten
 Hinweis: NDX: Echtzeit-Ketten von tastytrade statt verzoegerter CBOE-Ketten
 Hinweis: SPX: Echtzeit-Ketten von tastytrade statt verzoegerter CBOE-Ketten
 Hinweis: Optionsketten aus dem dxFeed-Kerzenarchiv rekonstruiert: VIX
-Hinweis: Net Drift NDX: nur Naeherung aus verzoegerten Ketten-Schnappschuessen
 Hinweis: SPX All-Expiry aus den dxFeed-Tageskerzen (Verfaelle bis 100 Tage; Ersatz fuer die volle CBOE-Kette)
 Hinweis: SPX aus der Positionierung (Rechenweg position, 8222 Serien)
 Hinweis: Marke 669: Overnight-Hoch 669.42 hier abgewiesen (Plan P3)
