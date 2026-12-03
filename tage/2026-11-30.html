@@ -79,18 +79,18 @@ border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0
 09:53 [zufluss] QQQ: großer Zufluss Calls -0.26 Mio in einer Minute
 09:56 [kandidat] NDX27000#4: Setup 1 Short an NDX 27000 (mvc/put_wall/gex_top compounded DEX, -793 Mio)
 09:56 [rückakzeptanz] NDX27000#4: Kurs zurück in die alte Value (rth_heute) akzeptiert
-09:57 [kontext] QQQ655#U1: 3U: SPX hat zuletzt keine geplante SPX-Marke in Tradesrichtung respektiert
 09:59 [kandidat] QQQ655#2: Setup 2 Long an QQQ 655 (pivot DEX, +236 Mio)
 09:59 [kandidat] QQQ655#U2: Setup 3U Long an QQQ 655 (pivot DEX, +236 Mio)
 09:59 [fluss] QQQ655#2: NDX widerspricht: QQQ put-lastig (-0.81 Mio, seit 3 min), NDX put-lastig (-1.31 Mio, seit 21 min), SPX call-lastig (+1.46 Mio, seit 5 min)
-09:59 [kontext] QQQ655#U2: 3U: SPX hat zuletzt keine geplante SPX-Marke in Tradesrichtung respektiert
+09:59 [fluss] QQQ655#U2: NDX widerspricht: QQQ put-lastig (-0.81 Mio, seit 3 min), NDX put-lastig (-1.31 Mio, seit 21 min), SPX call-lastig (+1.46 Mio, seit 5 min)
 10:01 [zufluss] QQQ: großer Zufluss Puts -0.29 Mio in einer Minute
 10:04 [kandidat] QQQ657#4: Setup 3 Short an QQQ 657 (poi compounded, +161 Mio)
 10:04 [kandidat] NDX27000#5: Setup 3 Short an NDX 27000 (mvc/put_wall/gex_top compounded DEX, -793 Mio)
 10:04 [kandidat] QQQ657#U2: Setup 3U Short an QQQ 657 (poi compounded, +161 Mio)
-10:04 [kontext] QQQ657#4: Summe -1 vix_richtung -1; Sperre: SPX auf der anderen Seite des SPX-Pivots 7300
-10:04 [kontext] NDX27000#5: Summe -1 vix_richtung -1; Sperre: SPX auf der anderen Seite des SPX-Pivots 7300
+10:04 [kontext] QQQ657#4: Summe -2 vix_richtung -1, spx_node -1; Sperre: SPX auf der anderen Seite des SPX-Pivots 7300
+10:04 [kontext] NDX27000#5: Summe -2 vix_richtung -1, spx_node -1; Sperre: SPX auf der anderen Seite des SPX-Pivots 7300
 10:04 [kontext] QQQ657#U2: 3U: SPX hat zuletzt keine geplante SPX-Marke in Tradesrichtung respektiert
+10:05 [kontext] QQQ655#U2: 3U: SPX hat zuletzt keine geplante SPX-Marke in Tradesrichtung respektiert
 10:07 [kandidat] SPX7335#1: Setup 4 Short an SPX 7335 (range_oben, +0 Mio)
 10:07 [ruhe] SPX7335#1: kein ruhiger Tag (VIX 23.19, IV Rank 58)
 10:10 [bruch] QQQ 655 (pivot DEX, +236 Mio): nach unten mit Aggression
@@ -108,10 +108,9 @@ border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0
 10:22 [fluss] QQQ655#4: NDX widerspricht: QQQ flach (+0.15 Mio, seit 2 min), NDX put-lastig (-1.72 Mio, seit 44 min), SPX flach (+0.76 Mio, seit 6 min)
 10:23 [bestätigung] QQQ655#4: zu wenig gefangene Gegenseite (33)
 10:24 [fluss] QQQ655#4: NDX widerspricht: QQQ flach (+0.36 Mio, seit 4 min), NDX put-lastig (-1.76 Mio, seit 46 min), SPX flach (+0.09 Mio, seit 8 min)
-10:30 [kontext] QQQ655#4: Summe -2 vix_richtung +1, spx_charm -1, spx_node -1, vix_node -1
 10:31 [bruch] QQQ 655 (pivot DEX, +236 Mio): nach unten mit Aggression; alte Value: rth_heute
 10:32 [kandidat] QQQ655#5: Setup 1 Short an QQQ 655 (pivot DEX, +236 Mio)
-10:32 [kontext] QQQ655#5: Summe +2 vix_richtung -1, spx_charm +1, spx_node +1, vix_node +1; Sperre: SPX auf der anderen Seite des SPX-Pivots 7300
+10:32 [kontext] QQQ655#5: Summe +0 vix_richtung -1, spx_charm -1, spx_node +1, vix_node +1; Sperre: SPX auf der anderen Seite des SPX-Pivots 7300
 10:36 [kandidat] QQQ655#U4: Setup 3U Short an QQQ 655 (pivot DEX, +236 Mio)
 10:36 [kandidat] QQQ655#1: Setup 4 Short an QQQ 655 (range_oben, +0 Mio)
 10:36 [kontext] QQQ655#U4: Summe +1 vix_richtung +0, spx_charm -1, spx_node +1, vix_node +1; Sperre: SPX auf der anderen Seite des SPX-Pivots 7300
@@ -135,12 +134,12 @@ border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0
 VIX 23.62 (fällt gg. Vortag 23.81), Bereich 20-25 (normal bis erhöht)
   VIX-GEX Verfall 2026-12-01: positive Nodes [26.0, 24.0], größter negativer Node 23.0, VIX im negativen Gamma
 SPX ~7323.6 (naive 0DTE-Rechnung): Regime positiv (Netto-GEX +4,684 Mio), Gamma Flip 7276.84, Charm stützend (supportive) (Charm Zero 7464.96)
-  SPX-Pivot (All-Expiry): 7300 (+3,416 Mio)
+  SPX-Pivot (All-Expiry): 7300 (+3,600 Mio)
   0DTE-Range zwischen größten positiven Nodes: 7300 - 7335
   Implied Range (2 Sigma): 7191 - 7457
-SPX-Positionierung (Käufer-/Verkäufervolumen aller Verfälle, Rechenweg position): Regime positiv, Charm bremsend, Gamma Flip 7340
-  Größte Händler-Strikes: 7300 (+3,416 Mio), 7335 (+2,096 Mio), 7375 (+545 Mio)
-  Kundenpositionen nahe am Kurs: 7335 Calls verkauft (4,664), 7300 Calls verkauft (8,588), 7300 Puts gekauft (3,916), 7350 Puts gekauft (17,286)
+SPX-Positionierung (Käufer-/Verkäufervolumen aller Verfälle, Rechenweg position): Regime positiv, Charm bremsend, Gamma Flip 7335
+  Größte Händler-Strikes: 7300 (+3,600 Mio), 7335 (+1,924 Mio), 7375 (+624 Mio)
+  Kundenpositionen nahe am Kurs: 7335 Calls verkauft (4,425), 7300 Calls verkauft (8,863), 7300 Puts gekauft (3,912), 7350 Puts gekauft (17,246)
 Overnight NQ: +131.2 Punkte; SPX-Premarket-Drift: -0.59 Mio
 IV Rank QQQ (VXN) 57.54, SPX (VIX) 46.12; Term Structure Contango (ruhig); COR1M 19.96
 QQQ ~654.84 [eigen]: Regime positiv, Gamma Flip 649.94, Implied Range 636.95 - 672.72
@@ -169,7 +168,7 @@ Hinweis: NDX: Echtzeit-Ketten von tastytrade statt verzögerter CBOE-Ketten
 Hinweis: SPX: Echtzeit-Ketten von tastytrade statt verzögerter CBOE-Ketten
 Hinweis: Optionsketten aus dem dxFeed-Kerzenarchiv rekonstruiert: VIX
 Hinweis: SPX All-Expiry aus den dxFeed-Tageskerzen (Verfälle bis 100 Tage; Ersatz für die volle CBOE-Kette)
-Hinweis: SPX aus der Positionierung (Rechenweg position, 9051 Serien)
+Hinweis: SPX aus der Positionierung (Rechenweg position, 9102 Serien, 0DTE-Kundenhandel am Morgen eingerechnet)
 Hinweis: Marke Vortages-Pivot 648 (Plan P3)
 Hinweis: Marke 659: Overnight-Hoch 659.94 hier abgewiesen (Plan P3)
 Hinweis: Marke 651: Overnight-Tief 650.27 hier abgewiesen (Plan P3)
