@@ -16,7 +16,7 @@ QQQ ~663.14 [eigen]: Regime negativ, Gamma Flip 666.25, Implied Range 646.07 - 6
 Level (QQQ/NDX, nach Prioritaet):
   - NDX 27525 (mvc/call_wall/gex_top compounded, +50 Mio)
   - QQQ 670 (call_wall/poi compounded, +54 Mio)
-  - QQQ 661 (mvc/cluster DEX, -90 Mio)
+  - QQQ 660 (mvc/cluster DEX, -115 Mio)
   - QQQ 665 (pivot/put_wall/cluster DEX, -30 Mio)
   - NDX 27100 (put_wall/gex_top, -37 Mio)
   - QQQ 666.25 (gamma_flip/poi DEX, +0 Mio)
@@ -50,7 +50,7 @@ LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handel
         666.25  GAMMA_FLIP/POI 666.25 (DEX)
         665.00  PIVOT/PUT_WALL/CLUSTER 665 (-30 Mio, DEX)
         664.00  ABGELEHNT 664 (-31 Mio)
-        661.00  MVC/CLUSTER 661 (-90 Mio, DEX)
+        660.00  MVC/CLUSTER 660 (-115 Mio, DEX)
         657.00  OVERNIGHT 657 (-15 Mio)
         655.00  Range unten 655
         650.00  POI 650 (-70 Mio)
