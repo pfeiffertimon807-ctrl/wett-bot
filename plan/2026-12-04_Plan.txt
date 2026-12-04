@@ -23,7 +23,7 @@ Level (QQQ/NDX, nach Prioritaet):
   - QQQ 650 (mvc, -187 Mio)
   - NDX 26500 (put_wall/gex_top, -74 Mio)
   - QQQ 655 (poi, -141 Mio)
-  - QQQ 662 (poi, -69 Mio)
+  - QQQ 663 (poi, +57 Mio)
   - QQQ 659 (abgelehnt, -22 Mio)
   - QQQ 661 (abgelehnt, -34 Mio)
 AMT-Marken NQ: rth_vortag VAL 27494.00 / POC 27724.50 / VAH 27761.00; tag_vortag VAL 27426.00 / POC 27652.50 / VAH 27747.00; woche_vorwoche VAL 25984.00 / POC 26832.50 / VAH 26939.00; overnight VAL 27018.00 / POC 27200.50 / VAH 27289.00
@@ -48,7 +48,7 @@ LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handel
         670.00  Range oben 670
         666.57  GAMMA_FLIP 666.57 (compounded)
         665.00  CALL_WALL 665 (+27 Mio, compounded DEX)
-        662.00  POI 662 (-69 Mio)
+        663.00  POI 663 (+57 Mio)
         661.00  ABGELEHNT 661 (-34 Mio)
         660.00  PIVOT/PUT_WALL 660 (-128 Mio, compounded DEX)
         659.00  ABGELEHNT 659 (-22 Mio)

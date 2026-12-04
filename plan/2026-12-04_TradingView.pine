@@ -15,7 +15,7 @@ plot(heute and tk == "NDX" ? 27370.0000 : na, "NDX GEX_TOP 27370 (+50 Mio, compo
 plot(heute and tk == "QQQ" ? 650.0000 : na, "QQQ MVC 650 (-187 Mio)", color=color.orange, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 26500.0000 : na, "NDX PUT_WALL/GEX_TOP 26500 (-74 Mio)", color=color.red, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 655.0000 : na, "QQQ POI 655 (-141 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
-plot(heute and tk == "QQQ" ? 662.0000 : na, "QQQ POI 662 (-69 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 663.0000 : na, "QQQ POI 663 (+57 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 659.0000 : na, "QQQ ABGELEHNT 659 (-22 Mio)", color=color.gray, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 661.0000 : na, "QQQ ABGELEHNT 661 (-34 Mio)", color=color.gray, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 642.0900 : na, "QQQ Implied unten 642.09", color=color.silver, linewidth=1, style=plot.style_linebr)
@@ -60,7 +60,7 @@ if barstate.islast
     if heute and tk == "QQQ"
         array.push(marken, label.new(bar_index + 2, 655.0000, "POI 655 (-141 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
     if heute and tk == "QQQ"
-        array.push(marken, label.new(bar_index + 2, 662.0000, "POI 662 (-69 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
+        array.push(marken, label.new(bar_index + 2, 663.0000, "POI 663 (+57 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
     if heute and tk == "QQQ"
         array.push(marken, label.new(bar_index + 2, 659.0000, "ABGELEHNT 659 (-22 Mio)", style=label.style_label_left, color=color.new(color.gray, 85), textcolor=color.gray, size=size.small))
     if heute and tk == "QQQ"
