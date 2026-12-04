@@ -8,7 +8,7 @@ heute = time >= tagStart and time < tagEnde
 tk = syminfo.ticker
 plot(heute and tk == "QQQ" ? 660.0000 : na, "QQQ PIVOT/PUT_WALL 660 (-128 Mio, compounded DEX)", color=color.orange, linewidth=3, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 27100.0000 : na, "NDX MVC/CALL_WALL/GEX_TOP 27100 (+141 Mio, compounded DEX)", color=color.orange, linewidth=2, style=plot.style_linebr)
-plot(heute and tk == "QQQ" ? 666.0000 : na, "QQQ CALL_WALL 666 (-26 Mio, compounded DEX)", color=color.green, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 665.0000 : na, "QQQ CALL_WALL 665 (+27 Mio, compounded DEX)", color=color.green, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 666.5700 : na, "QQQ GAMMA_FLIP 666.57 (compounded)", color=color.purple, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 27315.8000 : na, "NDX GAMMA_FLIP 27315.8 (compounded)", color=color.purple, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 27370.0000 : na, "NDX GEX_TOP 27370 (+50 Mio, compounded DEX)", color=color.blue, linewidth=2, style=plot.style_linebr)
@@ -46,7 +46,7 @@ if barstate.islast
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 27100.0000, "MVC/CALL_WALL/GEX_TOP 27100 (+141 Mio, compounded DEX)", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
     if heute and tk == "QQQ"
-        array.push(marken, label.new(bar_index + 2, 666.0000, "CALL_WALL 666 (-26 Mio, compounded DEX)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
+        array.push(marken, label.new(bar_index + 2, 665.0000, "CALL_WALL 665 (+27 Mio, compounded DEX)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
     if heute and tk == "QQQ"
         array.push(marken, label.new(bar_index + 2, 666.5700, "GAMMA_FLIP 666.57 (compounded)", style=label.style_label_left, color=color.new(color.purple, 85), textcolor=color.purple, size=size.small))
     if heute and tk == "NDX"
