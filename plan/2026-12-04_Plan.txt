@@ -1,0 +1,80 @@
+PREMARKET-PLAN 2026-12-04 (Stand 09:25 ET, nur kostenlose Daten)
+Termine heute: NFP
+VIX 19.88 (steigt gg. Vortag 18.46), Bereich 15-20 (normal)
+  VIX-GEX Verfall 2026-12-09: positive Nodes [28.0, 23.0], groesster negativer Node 21.0, VIX im negativen Gamma
+SPX ~7354.8 (naive 0DTE-Rechnung): Regime negativ (Netto-GEX -6,247 Mio), Gamma Flip 7386.36, Charm stuetzend (supportive) (Charm Zero 7157.33)
+  SPX-Pivot (All-Expiry): 7350 (-1,509 Mio)
+  0DTE-Range zwischen groessten positiven Nodes: 7330 - 7380
+  Implied Range (2 Sigma): 7238 - 7472
+SPX-Positionierung (Kaeufer-/Verkaeufervolumen aller Verfaelle, Rechenweg position): Regime negativ, Charm stuetzend, Gamma Flip 7446
+  Groesste Haendler-Strikes: 7250 (+731 Mio), 7325 (+559 Mio), 7330 (+489 Mio)
+  Kundenpositionen nahe am Kurs: 7400 Calls gekauft (36,374), 7350 Puts gekauft (528), 7320 Puts gekauft (12,285), 7400 Puts verkauft (10,958)
+Overnight NQ: -556.8 Punkte; SPX-Premarket-Drift: -3.20 Mio
+IV Rank QQQ (VXN) 33.01, SPX (VIX) 22.26; Term Structure Contango (ruhig); COR1M 12.38
+QQQ ~659.43 [eigen]: Regime negativ, Gamma Flip 666.57, Implied Range 642.09 - 676.77
+  PIVOT 660 (-128 Mio, compounded mit NDX); POIs: 655 (-141), 662 (-69)
+Level (QQQ/NDX, nach Prioritaet):
+  - QQQ 660 (pivot/put_wall compounded DEX, -128 Mio)
+  - NDX 27100 (mvc/call_wall/gex_top compounded DEX, +141 Mio)
+  - QQQ 665 (call_wall compounded DEX, +2 Mio)
+  - QQQ 666.57 (gamma_flip compounded, +0 Mio)
+  - NDX 27315.8 (gamma_flip compounded, +0 Mio)
+  - NDX 27370 (gex_top compounded DEX, +50 Mio)
+  - QQQ 650 (mvc, -187 Mio)
+  - NDX 26500 (put_wall/gex_top, -74 Mio)
+  - QQQ 655 (poi, -141 Mio)
+  - QQQ 662 (poi, -69 Mio)
+  - QQQ 659 (abgelehnt, -22 Mio)
+  - QQQ 661 (abgelehnt, -34 Mio)
+AMT-Marken NQ: rth_vortag VAL 27494.00 / POC 27724.50 / VAH 27761.00; tag_vortag VAL 27426.00 / POC 27652.50 / VAH 27747.00; woche_vorwoche VAL 25984.00 / POC 26832.50 / VAH 26939.00; overnight VAL 27018.00 / POC 27200.50 / VAH 27289.00
+Management heute: normal
+Szenario: Haelt 660 als Unterstuetzung und der Net Drift ist call-lastig -> Long, Ziel 661.00
+Szenario: Bricht 660 mit Aggression und der Net Drift ist put-lastig -> Short nach Retest, Ziel 659.00
+Szenario: Bedingung fuer alles: Net Drift (QQQ/NDX, in den ersten 15 Minuten SPX) muss nach 9:30 bestaetigen
+Hinweis: QQQ: 26 Minutenkerzen mit Fehlkursen verworfen (Abgleich mit NQ)
+Hinweis: SPX: 1 Minutenkerzen mit Fehlkursen verworfen (Abgleich mit ES)
+Hinweis: QQQ: Echtzeit-Ketten von tastytrade statt verzoegerter CBOE-Ketten
+Hinweis: NDX: Echtzeit-Ketten von tastytrade statt verzoegerter CBOE-Ketten
+Hinweis: SPX: Echtzeit-Ketten von tastytrade statt verzoegerter CBOE-Ketten
+Hinweis: Optionsketten aus dem dxFeed-Kerzenarchiv rekonstruiert: VIX
+Hinweis: SPX All-Expiry aus den dxFeed-Tageskerzen (Verfaelle bis 100 Tage; Ersatz fuer die volle CBOE-Kette)
+Hinweis: SPX aus der Positionierung (Rechenweg position, 8570 Serien)
+Hinweis: Marke 659: ueber Nacht 7-mal umgekehrt (Plan P3)
+Hinweis: Marke 661: ueber Nacht 5-mal umgekehrt (Plan P3)
+
+LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handelt die Level auf dem QQQ-Chart und rechnet nicht auf NQ um):
+  QQQ:
+        676.77  Implied oben 676.77
+        670.00  Range oben 670
+        666.57  GAMMA_FLIP 666.57 (compounded)
+        665.00  CALL_WALL 665 (+2 Mio, compounded DEX)
+        662.00  POI 662 (-69 Mio)
+        661.00  ABGELEHNT 661 (-34 Mio)
+        660.00  PIVOT/PUT_WALL 660 (-128 Mio, compounded DEX)
+        659.00  ABGELEHNT 659 (-22 Mio)
+        655.00  POI 655 (-141 Mio)
+        650.00  MVC 650 (-187 Mio)
+        642.09  Implied unten 642.09
+        642.00  Range unten 642
+  NDX:
+      27370.00  GEX_TOP 27370 (+50 Mio, compounded DEX)
+      27315.80  GAMMA_FLIP 27315.8 (compounded)
+      27100.00  MVC/CALL_WALL/GEX_TOP 27100 (+141 Mio, compounded DEX)
+      26500.00  PUT_WALL/GEX_TOP 26500 (-74 Mio)
+  SPX:
+       7471.90  Implied oben 7472
+       7400.00  CALL_WALL 7400 (-202 Mio) | PUT_WALL 7400 (-202 Mio)
+       7386.40  GAMMA FLIP 7386
+       7380.00  Node 7380 | Range oben 7380
+       7350.00  SPX-PIVOT All-Expiry 7350 (-1509 Mio) | Node 7350
+       7345.00  Node 7345
+       7330.00  Node 7330 | Range unten 7330
+       7325.00  Node 7325
+       7300.00  MVC 7300 (-817 Mio)
+       7250.00  Node 7250
+       7237.70  Implied unten 7238
+  VIX:
+         28.00  VIX positiver Node 28
+         23.00  VIX positiver Node 23
+         21.00  VIX negativer Node 21
+Dasselbe als Skript: Datei *_TradingView.pine -> in TradingView unten 'Pine Editor' oeffnen, Inhalt einfuegen, 'Zum Chart hinzufuegen'. Es zeichnet nur auf QQQ, NDX, SPX und VIX und nur fuer diesen Tag.
