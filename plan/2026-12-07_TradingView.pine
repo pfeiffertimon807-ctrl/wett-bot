@@ -8,7 +8,7 @@ heute = time >= tagStart and time < tagEnde
 tk = syminfo.ticker
 plot(heute and tk == "QQQ" ? 649.0000 : na, "QQQ PIVOT/MVC/PUT_WALL 649 (-204 Mio, DEX)", color=color.orange, linewidth=3, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 27220.0000 : na, "NDX MVC/CALL_WALL/GEX_TOP 27220 (+74 Mio, DEX)", color=color.orange, linewidth=2, style=plot.style_linebr)
-plot(heute and tk == "QQQ" ? 656.0000 : na, "QQQ CALL_WALL 656 (+9 Mio)", color=color.green, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 655.0000 : na, "QQQ CALL_WALL 655 (+18 Mio)", color=color.green, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 25900.0000 : na, "NDX PUT_WALL/GEX_TOP 25900 (-34 Mio, DEX)", color=color.red, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 659.9600 : na, "QQQ GAMMA_FLIP 659.96 (DEX)", color=color.purple, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 26826.8000 : na, "NDX GAMMA_FLIP 26826.8", color=color.purple, linewidth=2, style=plot.style_linebr)
@@ -43,7 +43,7 @@ if barstate.islast
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 27220.0000, "MVC/CALL_WALL/GEX_TOP 27220 (+74 Mio, DEX)", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
     if heute and tk == "QQQ"
-        array.push(marken, label.new(bar_index + 2, 656.0000, "CALL_WALL 656 (+9 Mio)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
+        array.push(marken, label.new(bar_index + 2, 655.0000, "CALL_WALL 655 (+18 Mio)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 25900.0000, "PUT_WALL/GEX_TOP 25900 (-34 Mio, DEX)", style=label.style_label_left, color=color.new(color.red, 85), textcolor=color.red, size=size.small))
     if heute and tk == "QQQ"
