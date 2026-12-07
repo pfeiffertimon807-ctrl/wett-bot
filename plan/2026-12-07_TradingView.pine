@@ -12,7 +12,7 @@ plot(heute and tk == "QQQ" ? 655.0000 : na, "QQQ CALL_WALL 655 (+18 Mio)", color
 plot(heute and tk == "NDX" ? 25900.0000 : na, "NDX PUT_WALL/GEX_TOP 25900 (-34 Mio, DEX)", color=color.red, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 659.9600 : na, "QQQ GAMMA_FLIP 659.96 (DEX)", color=color.purple, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 26826.8000 : na, "NDX GAMMA_FLIP 26826.8", color=color.purple, linewidth=2, style=plot.style_linebr)
-plot(heute and tk == "QQQ" ? 642.0000 : na, "QQQ POI 642 (-76 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 643.0000 : na, "QQQ POI 643 (-323 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 645.0000 : na, "QQQ POI 645 (-81 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 651.0000 : na, "QQQ POI 651 (+213 Mio, DEX)", color=color.blue, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 25725.0000 : na, "NDX GEX_TOP 25725 (-17 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
@@ -51,7 +51,7 @@ if barstate.islast
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 26826.8000, "GAMMA_FLIP 26826.8", style=label.style_label_left, color=color.new(color.purple, 85), textcolor=color.purple, size=size.small))
     if heute and tk == "QQQ"
-        array.push(marken, label.new(bar_index + 2, 642.0000, "POI 642 (-76 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
+        array.push(marken, label.new(bar_index + 2, 643.0000, "POI 643 (-323 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
     if heute and tk == "QQQ"
         array.push(marken, label.new(bar_index + 2, 645.0000, "POI 645 (-81 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
     if heute and tk == "QQQ"
