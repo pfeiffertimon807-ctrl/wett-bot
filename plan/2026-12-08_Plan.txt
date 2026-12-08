@@ -15,7 +15,7 @@ QQQ ~647.44 [eigen]: Regime positiv, Gamma Flip 646.26, Implied Range 631.69 - 6
   PIVOT 648 (+39 Mio); POIs: 655 (+61), 641 (-48), 645 (-47)
 Level (QQQ/NDX, nach Prioritaet):
   - NDX 26325.3 (gamma_flip compounded, +0 Mio)
-  - QQQ 641 (poi compounded, -48 Mio)
+  - QQQ 640 (poi compounded, -102 Mio)
   - QQQ 655 (poi compounded, +61 Mio)
   - NDX 26900 (gex_top compounded, +47 Mio)
   - QQQ 648 (pivot DEX, +39 Mio)
@@ -61,7 +61,7 @@ LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handel
         646.00  Range unten 646
         645.00  PUT_WALL/POI 645 (-47 Mio)
         643.00  OVERNIGHT 643 (-5 Mio)
-        641.00  POI 641 (-48 Mio, compounded)
+        640.00  POI 640 (-102 Mio, compounded)
         631.69  Implied unten 631.69
   NDX:
       26975.00  GEX_TOP 26975 (+37 Mio)
