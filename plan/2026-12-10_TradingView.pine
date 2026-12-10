@@ -10,7 +10,7 @@ plot(heute and tk == "QQQ" ? 645.0000 : na, "QQQ PIVOT 645 (-25 Mio, compounded)
 plot(heute and tk == "NDX" ? 26406.8000 : na, "NDX GAMMA_FLIP 26406.8 (compounded)", color=color.purple, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 637.0000 : na, "QQQ MVC 637 (-131 Mio, DEX)", color=color.orange, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 26700.0000 : na, "NDX MVC/CALL_WALL/GEX_TOP 26700 (+60 Mio)", color=color.orange, linewidth=2, style=plot.style_linebr)
-plot(heute and tk == "QQQ" ? 650.0000 : na, "QQQ CALL_WALL/PUT_WALL 650 (-38 Mio, DEX)", color=color.green, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 651.0000 : na, "QQQ CALL_WALL/PUT_WALL 651 (+74 Mio, DEX)", color=color.green, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 26000.0000 : na, "NDX PUT_WALL/GEX_TOP 26000 (-18 Mio)", color=color.red, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 650.7200 : na, "QQQ GAMMA_FLIP 650.72", color=color.purple, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 638.0000 : na, "QQQ POI 638 (-52 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
@@ -53,7 +53,7 @@ if barstate.islast
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 26700.0000, "MVC/CALL_WALL/GEX_TOP 26700 (+60 Mio)", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
     if heute and tk == "QQQ"
-        array.push(marken, label.new(bar_index + 2, 650.0000, "CALL_WALL/PUT_WALL 650 (-38 Mio, DEX)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
+        array.push(marken, label.new(bar_index + 2, 651.0000, "CALL_WALL/PUT_WALL 651 (+74 Mio, DEX)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 26000.0000, "PUT_WALL/GEX_TOP 26000 (-18 Mio)", style=label.style_label_left, color=color.new(color.red, 85), textcolor=color.red, size=size.small))
     if heute and tk == "QQQ"
