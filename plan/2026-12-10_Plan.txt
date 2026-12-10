@@ -19,7 +19,7 @@ Level (QQQ/NDX, nach Prioritaet):
   - NDX 26406.8 (gamma_flip compounded, +0 Mio)
   - QQQ 637 (mvc DEX, -131 Mio)
   - NDX 26700 (mvc/call_wall/gex_top, +60 Mio)
-  - QQQ 651 (call_wall/put_wall DEX, +23 Mio)
+  - QQQ 650 (call_wall/put_wall DEX, -38 Mio)
   - NDX 26000 (put_wall/gex_top, -18 Mio)
   - QQQ 650.72 (gamma_flip, +0 Mio)
   - QQQ 638 (poi, -52 Mio)
@@ -53,8 +53,8 @@ Hinweis: Hohe Vola (VIX 22.1 >= 22): Orderflow-Filter x1.35, Risiko x0.5
 LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handelt die Level auf dem QQQ-Chart und rechnet nicht auf NQ um):
   QQQ:
         665.13  Implied oben 665.13
-        651.00  CALL_WALL/PUT_WALL 651 (+23 Mio, DEX)
         650.72  GAMMA_FLIP 650.72
+        650.00  CALL_WALL/PUT_WALL 650 (-38 Mio, DEX)
         649.00  VORTAGES_PIVOT 649 (-10 Mio)
         648.00  POI 648 (-57 Mio, DEX)
         647.00  ABGELEHNT 647 (-24 Mio)
