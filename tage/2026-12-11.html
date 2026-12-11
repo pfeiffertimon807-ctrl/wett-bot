@@ -45,7 +45,9 @@ border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0
 09:32 [zufluss] QQQ: großer Zufluss Puts +0.35 Mio in einer Minute
 09:34 [bruch] QQQ 635 (pivot, -132 Mio): nach oben mit Aggression
 09:35 [kandidat] QQQ635#1: Setup 1 Long an QQQ 635 (pivot, -132 Mio)
+09:35 [kandidat] SPX7070#1: Setup 4 Short an SPX 7070 (range_oben, +0 Mio)
 09:35 [bestätigung] QQQ635#1: zu wenig gefangene Gegenseite (0)
+09:35 [regime] SPX7070#1: Setup braucht positives SPX-Gamma
 09:35 [bestätigung] QQQ635#1: zu wenig gefangene Gegenseite (9)
 09:35 [bestätigung] QQQ635#1: keine Aggression in Tradesrichtung (Fehlausbruch (POC zurück in der Zone))
 09:35 [bestätigung] QQQ635#1: kein Schluss jenseits der gefangenen Kontrakte (Fehlausbruch (POC zurück in der Zone))
@@ -97,7 +99,9 @@ border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0
 10:21 [fluss] QQQ635#6: QQQ dagegen: QQQ call-lastig (+1.71 Mio, seit 42 min), NDX flach (+0.04 Mio, seit 34 min), SPX call-lastig (+6.03 Mio, seit 46 min)
 10:23 [kontext] QQQ635#6: Summe +0 vix_richtung -1, overnight -1, spx_node +1, vix_node +1; Sperre: SPX auf der anderen Seite des SPX-Pivots 7050
 10:23 [kontext] QQQ637#U1: Summe +0 vix_richtung -1, overnight -1, spx_node +1, vix_node +1; Sperre: SPX auf der anderen Seite des SPX-Pivots 7050
+10:27 [kandidat] SPX7070#2: Setup 4 Short an SPX 7070 (range_oben, +0 Mio)
 10:27 [zufluss] QQQ: großer Zufluss Puts -0.34 Mio in einer Minute
+10:27 [regime] SPX7070#2: Setup braucht positives SPX-Gamma
 10:28 [zufluss] QQQ: großer Zufluss Puts +0.32 Mio in einer Minute
 10:29 [zufluss] QQQ: großer Zufluss Puts +0.42 Mio in einer Minute
 10:31 [bruch] QQQ 637 (poi DEX, -142 Mio): nach oben mit Aggression; alte Value: tag_heute
@@ -129,14 +133,14 @@ border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0
 10:58 [ausstieg] NDX26270#1: 10:58 5@26302.50 ziel1 -&gt; +127.50 $ (+1.19 R); Option: 5 QQQ 639 Calls 0DTE: Einstieg 3.27, Ausstiege 5@3.27
 10:59 [zufluss] QQQ: großer Zufluss Puts +0.38 Mio in einer Minute</pre></details><p><b>Plan-Nachprüfung:</b> Pivot 635 um 09:32 nach unten gebrochen (Szenario &#x27;bricht&#x27;)</p><h2>Premarket-Plan</h2><details><summary>Plan anzeigen</summary><pre>PREMARKET-PLAN 2026-12-11 (Stand 09:25 ET, nur kostenlose Daten)
 VIX 26.04 (fällt gg. Vortag 26.23), Bereich 25-30 (erhöht)
-  VIX-GEX Verfall 2026-12-16: positive Nodes [30.0, 25.0], größter negativer Node 18.0, VIX im positiven Gamma
+  VIX-GEX Verfall 2026-12-16: positive Nodes [30.0, 25.0], größter negativer Node 20.0, VIX im positiven Gamma
 SPX ~7052.8 (naive 0DTE-Rechnung): Regime negativ (Netto-GEX -11,476 Mio), Gamma Flip 7185.14, Charm stützend (supportive) (Charm Zero 6906.33)
-  SPX-Pivot (All-Expiry): 7050 (+86 Mio)
-  0DTE-Range zwischen größten positiven Nodes: 7000 - 7120
+  SPX-Pivot (All-Expiry): 7050 (+114 Mio)
+  0DTE-Range zwischen größten positiven Nodes: 7000 - 7070
   Implied Range (2 Sigma): 6883 - 7222
-SPX-Positionierung (Käufer-/Verkäufervolumen aller Verfälle, Rechenweg position): Regime negativ, Charm bremsend, Gamma Flip 7006
-  Größte Händler-Strikes: 6900 (+1,303 Mio), 7075 (+505 Mio), 6950 (+354 Mio)
-  Kundenpositionen nahe am Kurs: 7000 Puts gekauft (55,709), 7000 Calls gekauft (4,218), 7075 Puts verkauft (15,695), 7125 Calls gekauft (11,767)
+SPX-Positionierung (Käufer-/Verkäufervolumen aller Verfälle, Rechenweg position): Regime negativ, Charm bremsend, Gamma Flip 6996
+  Größte Händler-Strikes: 6900 (+1,309 Mio), 7075 (+525 Mio), 6950 (+420 Mio)
+  Kundenpositionen nahe am Kurs: 7000 Puts gekauft (56,574), 7000 Calls gekauft (3,956), 7080 Puts gekauft (2,983), 7075 Puts verkauft (15,674)
 Overnight NQ: +129.2 Punkte; SPX-Premarket-Drift: -2.68 Mio
 IV Rank QQQ (VXN) 60.39, SPX (VIX) 56.91; Term Structure Backwardation (Stress); COR1M 15.46
 Rote Flagge Sektoren (Tagesverluste in Folge): XLY, XLV, XLP
@@ -154,7 +158,7 @@ Level (QQQ/NDX, nach Priorität):
   - QQQ 645 (vortages_pivot, -55 Mio)
   - QQQ 628 (abgelehnt, -16 Mio)
   - QQQ 629 (abgelehnt, -15 Mio)
-AMT-Marken NQ: rth_vortag VAL 25968.00 / POC 26090.50 / VAH 26573.00; tag_vortag VAL 25910.00 / POC 26090.50 / VAH 26625.00; woche_vorwoche VAL 27007.00 / POC 27493.50 / VAH 27538.00; overnight VAL 25800.00 / POC 26046.50 / VAH 26147.00
+AMT-Marken NQ: rth_vortag VAL 25968.00 / POC 26090.50 / VAH 26573.00; tag_vortag VAL 25910.00 / POC 26090.50 / VAH 26625.00; woche_vorwoche VAL 27007.00 / POC 27493.50 / VAH 27538.00; overnight VAL 25676.00 / POC 25770.50 / VAH 25993.00
 Management heute: normal
 Szenario: Hält 635 als Unterstützung und der Net Drift ist call-lastig -&gt; Long, Ziel 637.00
 Szenario: Bricht 635 mit Aggression und der Net Drift ist put-lastig -&gt; Short nach Retest, Ziel 629.00
@@ -167,9 +171,9 @@ Hinweis: NDX: Echtzeit-Ketten von tastytrade statt verzögerter CBOE-Ketten
 Hinweis: SPX: Echtzeit-Ketten von tastytrade statt verzögerter CBOE-Ketten
 Hinweis: Optionsketten aus dem dxFeed-Kerzenarchiv rekonstruiert: VIX
 Hinweis: SPX All-Expiry aus den dxFeed-Tageskerzen (Verfälle bis 100 Tage; Ersatz für die volle CBOE-Kette)
-Hinweis: SPX aus der Positionierung (Rechenweg position, 8881 Serien)
+Hinweis: SPX aus der Positionierung (Rechenweg position, 8943 Serien, 0DTE-Kundenhandel am Morgen eingerechnet)
 Hinweis: Marke Vortages-Pivot 645 (Plan P3)
-Hinweis: Marke 628: über Nacht 6-mal umgekehrt (Plan P3)
+Hinweis: Marke 628: über Nacht 7-mal umgekehrt (Plan P3)
 Hinweis: Marke 629: über Nacht 5-mal umgekehrt (Plan P3)
 Hinweis: Hohe Vola (VIX 26.0 &gt;= 22): Orderflow-Filter x1.35, Risiko x0.5</pre></details><p class='mut'>Erstellt automatisch aus /opt/projekt. Keine Anlageberatung.</p></main><div id='tip' hidden></div><script>(()=>{const tip=document.getElementById('tip');
 function zeigen(x,y,titel,zeilen){tip.replaceChildren();const t=document.createElement('div');t.className='tt-t';
