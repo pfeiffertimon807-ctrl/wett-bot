@@ -21,7 +21,7 @@ Level (QQQ/NDX, nach Prioritaet):
   - QQQ 650 (mvc/call_wall, +104 Mio)
   - NDX 26650 (mvc/call_wall/gex_top DEX, +93 Mio)
   - QQQ 640 (put_wall, -37 Mio)
-  - NDX 26000 (put_wall/gamma_flip/gex_top DEX, -8 Mio)
+  - NDX 25990 (put_wall/gamma_flip/gex_top DEX, +26 Mio)
   - QQQ 642.58 (gamma_flip, +0 Mio)
   - QQQ 635 (poi, -60 Mio)
   - QQQ 637 (poi, -47 Mio)
@@ -40,7 +40,7 @@ Hinweis: NQ 08.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abst
 Hinweis: NQ 09.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.06 %)
 Hinweis: NQ 10.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.05 %)
 Hinweis: NQ 11.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.03 %)
-Hinweis: NQ 14.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.04 %)
+Hinweis: NQ 14.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.05 %)
 Hinweis: ES 06.12.: Yahoo-Minuten auf anderem Kontrakt als ESH27 verworfen (Abstand 0.92 %)
 Hinweis: ES 07.12.: Yahoo-Minuten auf anderem Kontrakt als ESH27 verworfen (Abstand 0.91 %)
 Hinweis: ES 08.12.: Yahoo-Minuten auf anderem Kontrakt als ESH27 verworfen (Abstand 0.90 %)
@@ -75,7 +75,7 @@ LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handel
   NDX:
       26700.00  GEX_TOP 26700 (+10 Mio)
       26650.00  MVC/CALL_WALL/GEX_TOP 26650 (+93 Mio, DEX)
-      26000.00  PUT_WALL/GAMMA_FLIP/GEX_TOP 26000 (-8 Mio, DEX)
+      25990.00  PUT_WALL/GAMMA_FLIP/GEX_TOP 25990 (+26 Mio, DEX)
   SPX:
        7215.30  Implied oben 7215
        7125.00  Node 7125 | Range oben 7125
