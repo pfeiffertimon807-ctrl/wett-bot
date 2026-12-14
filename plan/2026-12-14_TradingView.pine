@@ -13,7 +13,7 @@ plot(heute and tk == "QQQ" ? 640.0000 : na, "QQQ PUT_WALL 640 (-37 Mio)", color=
 plot(heute and tk == "NDX" ? 25990.0000 : na, "NDX PUT_WALL/GAMMA_FLIP/GEX_TOP 25990 (+26 Mio, DEX)", color=color.red, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 642.5800 : na, "QQQ GAMMA_FLIP 642.58", color=color.purple, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 635.0000 : na, "QQQ POI 635 (-60 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
-plot(heute and tk == "QQQ" ? 637.0000 : na, "QQQ POI 637 (-47 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 638.0000 : na, "QQQ POI 638 (-30 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 647.0000 : na, "QQQ POI 647 (+81 Mio, DEX)", color=color.blue, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 26700.0000 : na, "NDX GEX_TOP 26700 (+10 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 645.0000 : na, "QQQ OVERNIGHT 645 (-8 Mio, DEX)", color=color.gray, linewidth=2, style=plot.style_linebr)
@@ -51,7 +51,7 @@ if barstate.islast
     if heute and tk == "QQQ"
         array.push(marken, label.new(bar_index + 2, 635.0000, "POI 635 (-60 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
     if heute and tk == "QQQ"
-        array.push(marken, label.new(bar_index + 2, 637.0000, "POI 637 (-47 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
+        array.push(marken, label.new(bar_index + 2, 638.0000, "POI 638 (-30 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
     if heute and tk == "QQQ"
         array.push(marken, label.new(bar_index + 2, 647.0000, "POI 647 (+81 Mio, DEX)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
     if heute and tk == "NDX"
