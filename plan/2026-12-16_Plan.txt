@@ -18,7 +18,7 @@ SPX-Put-Skew (25 Delta, 30 Tage) im 48. Perzentil
 QQQ ~635.30 [eigen]: Regime positiv, Gamma Flip 632.81, Implied Range 619.87 - 650.73
   PIVOT 635 (+40 Mio); POIs: 633 (+60), 643 (+59), 639 (+54)
 Level (QQQ/NDX, nach Prioritaet):
-  - QQQ 638 (mvc compounded, +69 Mio)
+  - QQQ 637 (mvc compounded, +290 Mio)
   - NDX 26160 (mvc/call_wall/gex_top compounded DEX, +283 Mio)
   - NDX 26000 (put_wall compounded, -9 Mio)
   - QQQ 632.81 (gamma_flip/poi compounded DEX, +0 Mio)
@@ -72,7 +72,8 @@ LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handel
         643.00  POI 643 (+59 Mio)
         640.00  CALL_WALL/PUT_WALL/CLUSTER 640 (+19 Mio, DEX)
         639.00  POI 639 (+54 Mio, compounded)
-        638.00  MVC 638 (+69 Mio, compounded) | Range oben 638
+        638.00  Range oben 638
+        637.00  MVC 637 (+290 Mio, compounded)
         636.00  OVERNIGHT 636 (+18 Mio)
         635.00  PIVOT 635 (+40 Mio, DEX)
         634.00  ABGELEHNT 634 (-2 Mio, compounded)

@@ -6,7 +6,7 @@ tagStart = timestamp("America/New_York", 2026, 12, 16, 4, 0, 0)
 tagEnde = timestamp("America/New_York", 2026, 12, 17, 4, 0, 0)
 heute = time >= tagStart and time < tagEnde
 tk = syminfo.ticker
-plot(heute and tk == "QQQ" ? 638.0000 : na, "QQQ MVC 638 (+69 Mio, compounded) | Range oben 638", color=color.orange, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 637.0000 : na, "QQQ MVC 637 (+290 Mio, compounded)", color=color.orange, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 26160.0000 : na, "NDX MVC/CALL_WALL/GEX_TOP 26160 (+283 Mio, compounded DEX)", color=color.orange, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 26000.0000 : na, "NDX PUT_WALL 26000 (-9 Mio, compounded)", color=color.red, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 632.8100 : na, "QQQ GAMMA_FLIP/POI 632.81 (compounded DEX)", color=color.purple, linewidth=2, style=plot.style_linebr)
@@ -24,6 +24,7 @@ plot(heute and tk == "QQQ" ? 625.0000 : na, "QQQ ABGELEHNT 625 (-23 Mio)", color
 plot(heute and tk == "QQQ" ? 619.8700 : na, "QQQ Implied unten 619.87", color=color.silver, linewidth=1, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 650.7300 : na, "QQQ Implied oben 650.73", color=color.silver, linewidth=1, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 633.0000 : na, "QQQ Range unten 633", color=color.teal, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 638.0000 : na, "QQQ Range oben 638", color=color.teal, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "SPX" ? 6900.0000 : na, "SPX MVC 6900 (-868 Mio) | PUT_WALL 6900 (-868 Mio) | Node 6900", color=color.orange, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "SPX" ? 7000.0000 : na, "SPX CALL_WALL 7000 (+174 Mio)", color=color.green, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "SPX" ? 6984.8000 : na, "SPX GAMMA FLIP 6985", color=color.purple, linewidth=2, style=plot.style_linebr)
@@ -44,7 +45,7 @@ if barstate.islast
         label.delete(m)
     array.clear(marken)
     if heute and tk == "QQQ"
-        array.push(marken, label.new(bar_index + 2, 638.0000, "MVC 638 (+69 Mio, compounded) | Range oben 638", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
+        array.push(marken, label.new(bar_index + 2, 637.0000, "MVC 637 (+290 Mio, compounded)", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 26160.0000, "MVC/CALL_WALL/GEX_TOP 26160 (+283 Mio, compounded DEX)", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
     if heute and tk == "NDX"
@@ -79,6 +80,8 @@ if barstate.islast
         array.push(marken, label.new(bar_index + 2, 650.7300, "Implied oben 650.73", style=label.style_label_left, color=color.new(color.silver, 85), textcolor=color.silver, size=size.small))
     if heute and tk == "QQQ"
         array.push(marken, label.new(bar_index + 2, 633.0000, "Range unten 633", style=label.style_label_left, color=color.new(color.teal, 85), textcolor=color.teal, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 638.0000, "Range oben 638", style=label.style_label_left, color=color.new(color.teal, 85), textcolor=color.teal, size=size.small))
     if heute and tk == "SPX"
         array.push(marken, label.new(bar_index + 2, 6900.0000, "MVC 6900 (-868 Mio) | PUT_WALL 6900 (-868 Mio) | Node 6900", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
     if heute and tk == "SPX"
