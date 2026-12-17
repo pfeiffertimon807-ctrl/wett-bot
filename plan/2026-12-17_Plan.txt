@@ -24,7 +24,7 @@ Level (QQQ/NDX, nach Prioritaet):
   - QQQ 652 (overnight compounded, +41 Mio)
   - QQQ 650 (pivot/mvc/call_wall/cluster DEX, +191 Mio)
   - NDX 26700 (mvc/call_wall/gex_top DEX, +297 Mio)
-  - QQQ 639 (put_wall DEX, -7 Mio)
+  - QQQ 640 (put_wall DEX, +19 Mio)
   - NDX 27000 (put_wall, +21 Mio)
   - QQQ 645 (cluster/poi DEX, +237 Mio)
   - QQQ 646 (poi DEX, +100 Mio)
@@ -70,7 +70,7 @@ LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handel
         650.00  PIVOT/MVC/CALL_WALL/CLUSTER 650 (+191 Mio, DEX) | Range unten 650
         646.00  POI 646 (+100 Mio, DEX)
         645.00  CLUSTER/POI 645 (+237 Mio, DEX)
-        639.00  PUT_WALL 639 (-7 Mio, DEX)
+        640.00  PUT_WALL 640 (+19 Mio, DEX)
         634.97  GAMMA_FLIP 634.97 (compounded)
         634.88  Implied unten 634.88
   NDX:
