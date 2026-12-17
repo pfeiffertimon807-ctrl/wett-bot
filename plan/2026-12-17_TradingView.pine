@@ -12,7 +12,7 @@ plot(heute and tk == "NDX" ? 26830.0000 : na, "NDX GEX_TOP 26830 (+187 Mio, comp
 plot(heute and tk == "QQQ" ? 652.0000 : na, "QQQ OVERNIGHT 652 (+41 Mio, compounded)", color=color.gray, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 650.0000 : na, "QQQ PIVOT/MVC/CALL_WALL/CLUSTER 650 (+191 Mio, DEX) | Range unten 650", color=color.orange, linewidth=3, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 26700.0000 : na, "NDX MVC/CALL_WALL/GEX_TOP 26700 (+297 Mio, DEX)", color=color.orange, linewidth=2, style=plot.style_linebr)
-plot(heute and tk == "QQQ" ? 640.0000 : na, "QQQ PUT_WALL 640 (+48 Mio, DEX)", color=color.red, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 639.0000 : na, "QQQ PUT_WALL 639 (-7 Mio, DEX)", color=color.red, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 27000.0000 : na, "NDX PUT_WALL 27000 (+21 Mio)", color=color.red, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 645.0000 : na, "QQQ CLUSTER/POI 645 (+237 Mio, DEX)", color=color.gray, linewidth=1, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 646.0000 : na, "QQQ POI 646 (+100 Mio, DEX)", color=color.blue, linewidth=2, style=plot.style_linebr)
@@ -49,7 +49,7 @@ if barstate.islast
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 26700.0000, "MVC/CALL_WALL/GEX_TOP 26700 (+297 Mio, DEX)", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
     if heute and tk == "QQQ"
-        array.push(marken, label.new(bar_index + 2, 640.0000, "PUT_WALL 640 (+48 Mio, DEX)", style=label.style_label_left, color=color.new(color.red, 85), textcolor=color.red, size=size.small))
+        array.push(marken, label.new(bar_index + 2, 639.0000, "PUT_WALL 639 (-7 Mio, DEX)", style=label.style_label_left, color=color.new(color.red, 85), textcolor=color.red, size=size.small))
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 27000.0000, "PUT_WALL 27000 (+21 Mio)", style=label.style_label_left, color=color.new(color.red, 85), textcolor=color.red, size=size.small))
     if heute and tk == "QQQ"
