@@ -5,7 +5,9 @@ SPX ~7065.0 (naive 0DTE-Rechnung): Regime positiv (Netto-GEX +11,195 Mio), Gamma
   SPX-Pivot (All-Expiry): 7050 (+645 Mio)
   0DTE-Range zwischen groessten positiven Nodes: 7025 - 7100
   Implied Range (2 Sigma): 6953 - 7177
+  0DTE-Straddle SPX (ATM 7065, nur Anzeige): 47.3 Punkte (+/-0.67 %)
 SPX-Positionierung (Kaeufer-/Verkaeufervolumen aller Verfaelle, Rechenweg position): Regime negativ, Charm stuetzend, Gamma Flip 6871
+  SPX-Vanna (Schaetzung, nur Anzeige): Regime positiv (+90.4 Mio), 0DTE-Vanna-Flip 7095
   Groesste Haendler-Strikes: 7100 (+2,821 Mio), 7050 (+645 Mio), 7075 (+604 Mio)
   1DTE-Kundenpositionen (Verfall 18.12., Bestand bis Vortag, nur Anzeige): 7000 Puts verkauft (3,013), 7075 Puts gekauft (2,892), 7050 Calls gekauft (2,428)
   Kundenpositionen nahe am Kurs: 7000 Puts gekauft (49,505), 7050 Calls verkauft (38,106), 7050 Puts gekauft (31,600), 7150 Puts gekauft (21,616)

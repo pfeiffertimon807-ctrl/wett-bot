@@ -111,15 +111,14 @@ border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0
 10:25 [zufluss] QQQ: großer Zufluss Puts -0.30 Mio in einer Minute
 10:25 [kontext] QQQ647#5: Summe -3 vix_richtung -1, overnight -1, spx_node -1
 10:36 [kandidat] SPX7230#2: Setup 4 Long an SPX 7230 (range_unten, +0 Mio)
-10:36 [ruhe] SPX7230#2: kein ruhiger Tag (VIX 22.51, IV Rank 54)
+10:36 [regime] SPX7230#2: Setup braucht positives SPX-Gamma
 10:37 [bruch] QQQ 646.26 (gamma_flip, +0 Mio): nach unten mit Aggression; alte Value: overnight, rth_heute, tag_heute
 10:37 [kandidat] QQQ646#2: Setup 4 Long an QQQ 646 (range_unten, +0 Mio)
-10:37 [ruhe] QQQ646#2: kein ruhiger Tag (VIX 22.73, IV Rank 54)
+10:37 [regime] QQQ646#2: Setup braucht positives SPX-Gamma
 10:38 [kandidat] QQQ646.26#1: Setup 1 Short an QQQ 646.26 (gamma_flip, +0 Mio)
 10:38 [zufluss] QQQ: großer Zufluss Calls +0.34 Mio in einer Minute
 10:38 [fluss] QQQ646.26#1: QQQ dagegen: QQQ call-lastig (+0.82 Mio, seit 0 min), NDX put-lastig (-2.37 Mio, seit 44 min), SPX flach (-0.23 Mio, seit 0 min)
 10:40 [zufluss] QQQ: großer Zufluss Calls +0.30 Mio in einer Minute
-10:40 [regime] QQQ646#2: Setup braucht positives SPX-Gamma
 10:42 [kandidat] QQQ645#1: Setup 3 Long an QQQ 645 (put_wall/poi, -47 Mio)
 10:42 [kandidat] QQQ645#U1: Setup 3U Long an QQQ 645 (put_wall/poi, -47 Mio)
 10:42 [zufluss] QQQ: großer Zufluss Calls -0.43 Mio in einer Minute
@@ -156,7 +155,9 @@ SPX ~7247.8 (naive 0DTE-Rechnung): Regime positiv (Netto-GEX +197 Mio), Gamma Fl
   SPX-Pivot (All-Expiry): 7250 (-101 Mio)
   0DTE-Range zwischen größten positiven Nodes: 7230 - 7280
   Implied Range (2 Sigma): 7144 - 7352
-SPX-Positionierung (Käufer-/Verkäufervolumen aller Verfälle, Rechenweg position): Regime negativ, Charm stützend, Gamma Flip 7308
+  0DTE-Straddle SPX (ATM 7250, nur Anzeige): 43.3 Punkte (+/-0.60 %)
+SPX-Positionierung (Käufer-/Verkäufervolumen aller Verfälle, Rechenweg position): Regime negativ, Charm stützend, Gamma Flip 7309
+  SPX-Vanna (Schätzung, nur Anzeige): Regime positiv (+9.0 Mio), 0DTE-Vanna-Flip 7144
   Größte Händler-Strikes: 7280 (+897 Mio), 7325 (+438 Mio), 7260 (+424 Mio)
   1DTE-Kundenpositionen (Verfall 09.12., Bestand bis Vortag, nur Anzeige): 7325 Puts verkauft (1,115), 7325 Calls gekauft (836), 7230 Puts gekauft (830)
   Kundenpositionen nahe am Kurs: 7200 Puts gekauft (20,604), 7320 Calls gekauft (11,632), 7320 Puts gekauft (9,983), 7280 Puts verkauft (3,343)
@@ -195,7 +196,7 @@ Hinweis: NDX: Echtzeit-Ketten von tastytrade statt verzögerter CBOE-Ketten
 Hinweis: SPX: Echtzeit-Ketten von tastytrade statt verzögerter CBOE-Ketten
 Hinweis: Optionsketten aus dem dxFeed-Kerzenarchiv rekonstruiert: VIX
 Hinweis: SPX All-Expiry aus den dxFeed-Tageskerzen (Verfälle bis 100 Tage; Ersatz für die volle CBOE-Kette)
-Hinweis: SPX aus der Positionierung (Rechenweg position, 8759 Serien, 0DTE-Kundenhandel am Morgen eingerechnet)
+Hinweis: SPX aus der Positionierung (Rechenweg position, 8969 Serien, 0DTE-Kundenhandel am Morgen eingerechnet)
 Hinweis: Marke Vortages-Pivot 649 (Plan P3)
 Hinweis: Marke 650: Overnight-Hoch 650.41 hier abgewiesen (Plan P3)
 Hinweis: Marke 643: Overnight-Tief 642.36 hier abgewiesen (Plan P3)
