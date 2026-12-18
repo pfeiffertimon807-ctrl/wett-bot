@@ -1,0 +1,97 @@
+//@version=5
+indicator("AR Level 2026-12-18", overlay=true, max_labels_count=100)
+// Erzeugt am 2026-12-18 09:25:00 ET aus kostenlosen Daten (CBOE-Ketten, eigene Rechnung).
+// Zeichnet nur auf QQQ, NDX, SPX und VIX und nur fuer den Plantag (04:00 ET bis 04:00 ET am Folgetag).
+tagStart = timestamp("America/New_York", 2026, 12, 18, 4, 0, 0)
+tagEnde = timestamp("America/New_York", 2026, 12, 19, 4, 0, 0)
+heute = time >= tagStart and time < tagEnde
+tk = syminfo.ticker
+plot(heute and tk == "NDX" ? 27335.8000 : na, "NDX GAMMA_FLIP 27335.8 (compounded)", color=color.purple, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 666.0000 : na, "QQQ POI 666 (-267 Mio, compounded)", color=color.blue, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "NDX" ? 27175.0000 : na, "NDX GEX_TOP 27175 (-65 Mio, compounded)", color=color.blue, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 662.0000 : na, "QQQ ABGELEHNT 662 (+0 Mio, compounded)", color=color.gray, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 665.0000 : na, "QQQ PIVOT 665 (+103 Mio)", color=color.orange, linewidth=3, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 670.0000 : na, "QQQ MVC/CALL_WALL 670 (+636 Mio) | Range oben 670", color=color.orange, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "NDX" ? 27000.0000 : na, "NDX MVC/PUT_WALL/GEX_TOP 27000 (-430 Mio)", color=color.orange, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 660.0000 : na, "QQQ PUT_WALL 660 (-224 Mio, DEX)", color=color.red, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "NDX" ? 27550.0000 : na, "NDX CALL_WALL/GEX_TOP 27550 (+198 Mio)", color=color.green, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 662.9600 : na, "QQQ GAMMA_FLIP 662.96", color=color.purple, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 664.0000 : na, "QQQ POI 664 (-392 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 680.0000 : na, "QQQ POI 680 (+245 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 650.0000 : na, "QQQ VORTAGES_PIVOT 650 (-143 Mio, DEX)", color=color.gray, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 661.0000 : na, "QQQ ABGELEHNT 661 (-11 Mio)", color=color.gray, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 648.2300 : na, "QQQ Implied unten 648.23", color=color.silver, linewidth=1, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 681.6900 : na, "QQQ Implied oben 681.69", color=color.silver, linewidth=1, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 659.0000 : na, "QQQ Range unten 659", color=color.teal, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "SPX" ? 7200.0000 : na, "SPX MVC 7200 (+636 Mio) | Node 7200 | Range oben 7200", color=color.orange, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "SPX" ? 7100.0000 : na, "SPX CALL_WALL 7100 (-493 Mio) | PUT_WALL 7100 (-493 Mio) | Node 7100", color=color.green, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "SPX" ? 7168.3000 : na, "SPX GAMMA FLIP 7168", color=color.purple, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "SPX" ? 7060.9000 : na, "SPX Implied unten 7061", color=color.silver, linewidth=1, style=plot.style_linebr)
+plot(heute and tk == "SPX" ? 7308.1000 : na, "SPX Implied oben 7308", color=color.silver, linewidth=1, style=plot.style_linebr)
+plot(heute and tk == "SPX" ? 7150.0000 : na, "SPX SPX-PIVOT All-Expiry 7150 (+771 Mio) | Node 7150 | Range unten 7150", color=color.orange, linewidth=3, style=plot.style_linebr)
+plot(heute and tk == "SPX" ? 7185.0000 : na, "SPX Node 7185", color=color.blue, linewidth=1, style=plot.style_linebr)
+plot(heute and tk == "SPX" ? 7250.0000 : na, "SPX Node 7250", color=color.blue, linewidth=1, style=plot.style_linebr)
+plot(heute and tk == "VIX" ? 21.0000 : na, "VIX VIX positiver Node 21", color=color.green, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "VIX" ? 23.0000 : na, "VIX VIX positiver Node 23", color=color.green, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "VIX" ? 20.0000 : na, "VIX VIX negativer Node 20", color=color.red, linewidth=2, style=plot.style_linebr)
+var label[] marken = array.new<label>()
+if barstate.islast
+    for m in marken
+        label.delete(m)
+    array.clear(marken)
+    if heute and tk == "NDX"
+        array.push(marken, label.new(bar_index + 2, 27335.8000, "GAMMA_FLIP 27335.8 (compounded)", style=label.style_label_left, color=color.new(color.purple, 85), textcolor=color.purple, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 666.0000, "POI 666 (-267 Mio, compounded)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
+    if heute and tk == "NDX"
+        array.push(marken, label.new(bar_index + 2, 27175.0000, "GEX_TOP 27175 (-65 Mio, compounded)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 662.0000, "ABGELEHNT 662 (+0 Mio, compounded)", style=label.style_label_left, color=color.new(color.gray, 85), textcolor=color.gray, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 665.0000, "PIVOT 665 (+103 Mio)", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 670.0000, "MVC/CALL_WALL 670 (+636 Mio) | Range oben 670", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
+    if heute and tk == "NDX"
+        array.push(marken, label.new(bar_index + 2, 27000.0000, "MVC/PUT_WALL/GEX_TOP 27000 (-430 Mio)", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 660.0000, "PUT_WALL 660 (-224 Mio, DEX)", style=label.style_label_left, color=color.new(color.red, 85), textcolor=color.red, size=size.small))
+    if heute and tk == "NDX"
+        array.push(marken, label.new(bar_index + 2, 27550.0000, "CALL_WALL/GEX_TOP 27550 (+198 Mio)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 662.9600, "GAMMA_FLIP 662.96", style=label.style_label_left, color=color.new(color.purple, 85), textcolor=color.purple, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 664.0000, "POI 664 (-392 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 680.0000, "POI 680 (+245 Mio)", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 650.0000, "VORTAGES_PIVOT 650 (-143 Mio, DEX)", style=label.style_label_left, color=color.new(color.gray, 85), textcolor=color.gray, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 661.0000, "ABGELEHNT 661 (-11 Mio)", style=label.style_label_left, color=color.new(color.gray, 85), textcolor=color.gray, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 648.2300, "Implied unten 648.23", style=label.style_label_left, color=color.new(color.silver, 85), textcolor=color.silver, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 681.6900, "Implied oben 681.69", style=label.style_label_left, color=color.new(color.silver, 85), textcolor=color.silver, size=size.small))
+    if heute and tk == "QQQ"
+        array.push(marken, label.new(bar_index + 2, 659.0000, "Range unten 659", style=label.style_label_left, color=color.new(color.teal, 85), textcolor=color.teal, size=size.small))
+    if heute and tk == "SPX"
+        array.push(marken, label.new(bar_index + 2, 7200.0000, "MVC 7200 (+636 Mio) | Node 7200 | Range oben 7200", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
+    if heute and tk == "SPX"
+        array.push(marken, label.new(bar_index + 2, 7100.0000, "CALL_WALL 7100 (-493 Mio) | PUT_WALL 7100 (-493 Mio) | Node 7100", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
+    if heute and tk == "SPX"
+        array.push(marken, label.new(bar_index + 2, 7168.3000, "GAMMA FLIP 7168", style=label.style_label_left, color=color.new(color.purple, 85), textcolor=color.purple, size=size.small))
+    if heute and tk == "SPX"
+        array.push(marken, label.new(bar_index + 2, 7060.9000, "Implied unten 7061", style=label.style_label_left, color=color.new(color.silver, 85), textcolor=color.silver, size=size.small))
+    if heute and tk == "SPX"
+        array.push(marken, label.new(bar_index + 2, 7308.1000, "Implied oben 7308", style=label.style_label_left, color=color.new(color.silver, 85), textcolor=color.silver, size=size.small))
+    if heute and tk == "SPX"
+        array.push(marken, label.new(bar_index + 2, 7150.0000, "SPX-PIVOT All-Expiry 7150 (+771 Mio) | Node 7150 | Range unten 7150", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
+    if heute and tk == "SPX"
+        array.push(marken, label.new(bar_index + 2, 7185.0000, "Node 7185", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
+    if heute and tk == "SPX"
+        array.push(marken, label.new(bar_index + 2, 7250.0000, "Node 7250", style=label.style_label_left, color=color.new(color.blue, 85), textcolor=color.blue, size=size.small))
+    if heute and tk == "VIX"
+        array.push(marken, label.new(bar_index + 2, 21.0000, "VIX positiver Node 21", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
+    if heute and tk == "VIX"
+        array.push(marken, label.new(bar_index + 2, 23.0000, "VIX positiver Node 23", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
+    if heute and tk == "VIX"
+        array.push(marken, label.new(bar_index + 2, 20.0000, "VIX negativer Node 20", style=label.style_label_left, color=color.new(color.red, 85), textcolor=color.red, size=size.small))

@@ -1,0 +1,102 @@
+PREMARKET-PLAN 2026-12-18 (Stand 09:25 ET, nur kostenlose Daten)
+Termine heute: OPEX
+VIX 20.20 (faellt gg. Vortag 20.38), Bereich 20-25 (normal bis erhoeht)
+  VIX-GEX Verfall 2026-12-23: positive Nodes [21.0, 23.0], groesster negativer Node 20.0, VIX im negativen Gamma
+SPX ~7184.5 (naive 0DTE-Rechnung): Regime positiv (Netto-GEX +2,459 Mio), Gamma Flip 7168.28, Charm stuetzend (supportive) (Charm Zero 7349.28)
+  SPX-Pivot (All-Expiry): 7150 (+771 Mio)
+  0DTE-Range zwischen groessten positiven Nodes: 7150 - 7200
+  Implied Range (2 Sigma): 7061 - 7308
+  0DTE-Straddle SPX (ATM 7185, nur Anzeige): 50.1 Punkte (+/-0.70 %)
+SPX-Positionierung (Kaeufer-/Verkaeufervolumen aller Verfaelle, Rechenweg position): Regime positiv, Charm bremsend, Gamma Flip 7198
+  SPX-Vanna (Schaetzung, nur Anzeige): Regime positiv (+206.9 Mio), 0DTE-Vanna-Flip 7208
+  Groesste Haendler-Strikes: 7185 (+2,707 Mio), 7200 (+1,816 Mio), 7250 (+1,558 Mio)
+  1DTE-Kundenpositionen (Verfall 21.12., Bestand bis Vortag, nur Anzeige): 7250 Puts gekauft (1,430), 7100 Calls gekauft (1,181), 7175 Calls verkauft (822)
+  Kundenpositionen nahe am Kurs: 7190 Calls verkauft (167), 7180 Calls gekauft (1,056), 7180 Puts gekauft (2,539), 7185 Calls verkauft (1,217)
+Overnight NQ: +51.0 Punkte; SPX-Premarket-Drift: -0.46 Mio
+  SPX-Vola Vortag (~30 Tage, nur Anzeige): ATM 17.6 (Schnitt 20 T. +19.8, 30 T. +19.0; billiger); Put 25 Delta 20.9 (Schnitt 20 T. +23.8, 30 T. +23.0; billiger); Call 25 Delta 15.1 (Schnitt 20 T. +16.5, 30 T. +15.8; billiger); Put-Skew (Put - ATM) +3.3 (Schnitt 20 T. +4.0, 30 T. +4.0; billiger); Call-Skew (Call - ATM) -2.5 (Schnitt 20 T. -3.3, 30 T. -3.2; teurer) [Prozentpunkte, 30 Tage Historie]
+  Kunden-Delta SPX-0DTE ab 04:00 ET (nur Anzeige, Naeherung fuer 'Premarket Customer Delta Flow'): bis 09:05 -47,469, bis Planzeit -24,436
+IV Rank QQQ (VXN) 35.33, SPX (VIX) 30.82; Term Structure Contango (ruhig); COR1M 22.23
+SPX-Put-Skew (25 Delta, 30 Tage) im 4. Perzentil
+QQQ ~664.96 [eigen]: Regime positiv, Gamma Flip 662.96, Implied Range 648.23 - 681.69
+  PIVOT 665 (+103 Mio); POIs: 664 (-392), 666 (-267), 680 (+245)
+Level (QQQ/NDX, nach Prioritaet):
+  - NDX 27335.8 (gamma_flip compounded, +0 Mio)
+  - QQQ 666 (poi compounded, -267 Mio)
+  - NDX 27175 (gex_top compounded, -65 Mio)
+  - QQQ 662 (abgelehnt compounded, +0 Mio)
+  - QQQ 665 (pivot, +103 Mio)
+  - QQQ 670 (mvc/call_wall, +636 Mio)
+  - NDX 27000 (mvc/put_wall/gex_top, -430 Mio)
+  - QQQ 660 (put_wall DEX, -224 Mio)
+  - NDX 27550 (call_wall/gex_top, +198 Mio)
+  - QQQ 662.96 (gamma_flip, +0 Mio)
+  - QQQ 664 (poi, -392 Mio)
+  - QQQ 680 (poi, +245 Mio)
+  - QQQ 650 (vortages_pivot DEX, -143 Mio)
+  - QQQ 661 (abgelehnt, -11 Mio)
+AMT-Marken NQ: rth_vortag VAL 27350.00 / POC 27602.50 / VAH 27713.00; tag_vortag VAL 27146.00 / POC 27606.50 / VAH 27723.00; woche_vorwoche VAL 26547.00 / POC 26885.50 / VAH 27184.00; overnight VAL 27401.00 / POC 27433.50 / VAH 27526.00
+Management heute: normal
+Szenario: Haelt 665 als Unterstuetzung und der Net Drift ist call-lastig -> Long, Ziel 666.00
+Szenario: Bricht 665 mit Aggression und der Net Drift ist put-lastig -> Short nach Retest, Ziel 664.00
+Szenario: Bedingung fuer alles: Net Drift (QQQ/NDX, in den ersten 15 Minuten SPX) muss nach 9:30 bestaetigen
+Hinweis: NQ 06.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.07 %)
+Hinweis: NQ 07.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.06 %)
+Hinweis: NQ 08.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.06 %)
+Hinweis: NQ 09.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.06 %)
+Hinweis: NQ 10.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.05 %)
+Hinweis: NQ 11.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.03 %)
+Hinweis: NQ 13.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.03 %)
+Hinweis: NQ 14.12.: Yahoo-Minuten auf anderem Kontrakt als NQH27 verworfen (Abstand 1.02 %)
+Hinweis: ES 06.12.: Yahoo-Minuten auf anderem Kontrakt als ESH27 verworfen (Abstand 0.92 %)
+Hinweis: ES 07.12.: Yahoo-Minuten auf anderem Kontrakt als ESH27 verworfen (Abstand 0.91 %)
+Hinweis: ES 08.12.: Yahoo-Minuten auf anderem Kontrakt als ESH27 verworfen (Abstand 0.90 %)
+Hinweis: ES 09.12.: Yahoo-Minuten auf anderem Kontrakt als ESH27 verworfen (Abstand 0.90 %)
+Hinweis: ES 10.12.: Yahoo-Minuten auf anderem Kontrakt als ESH27 verworfen (Abstand 0.89 %)
+Hinweis: ES 11.12.: Yahoo-Minuten auf anderem Kontrakt als ESH27 verworfen (Abstand 0.89 %)
+Hinweis: ES 13.12.: Yahoo-Minuten auf anderem Kontrakt als ESH27 verworfen (Abstand 0.89 %)
+Hinweis: QQQ: 11 Minutenkerzen mit Fehlkursen verworfen (Abgleich mit NQ)
+Hinweis: NDX: 1 Minutenkerzen mit Fehlkursen verworfen (Abgleich mit NQ)
+Hinweis: QQQ: Echtzeit-Ketten von tastytrade statt verzoegerter CBOE-Ketten
+Hinweis: NDX: Echtzeit-Ketten von tastytrade statt verzoegerter CBOE-Ketten
+Hinweis: SPX: Echtzeit-Ketten von tastytrade statt verzoegerter CBOE-Ketten
+Hinweis: Optionsketten aus dem dxFeed-Kerzenarchiv rekonstruiert: VIX
+Hinweis: SPX All-Expiry aus den dxFeed-Tageskerzen (Verfaelle bis 100 Tage; Ersatz fuer die volle CBOE-Kette)
+Hinweis: SPX aus der Positionierung (Rechenweg position, 9364 Serien)
+Hinweis: Marke Vortages-Pivot 650 (Plan P3)
+Hinweis: Marke 662: ueber Nacht 6-mal umgekehrt (Plan P3)
+Hinweis: Marke 661: ueber Nacht 4-mal umgekehrt (Plan P3)
+
+LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handelt die Level auf dem QQQ-Chart und rechnet nicht auf NQ um):
+  QQQ:
+        681.69  Implied oben 681.69
+        680.00  POI 680 (+245 Mio)
+        670.00  MVC/CALL_WALL 670 (+636 Mio) | Range oben 670
+        666.00  POI 666 (-267 Mio, compounded)
+        665.00  PIVOT 665 (+103 Mio)
+        664.00  POI 664 (-392 Mio)
+        662.96  GAMMA_FLIP 662.96
+        662.00  ABGELEHNT 662 (+0 Mio, compounded)
+        661.00  ABGELEHNT 661 (-11 Mio)
+        660.00  PUT_WALL 660 (-224 Mio, DEX)
+        659.00  Range unten 659
+        650.00  VORTAGES_PIVOT 650 (-143 Mio, DEX)
+        648.23  Implied unten 648.23
+  NDX:
+      27550.00  CALL_WALL/GEX_TOP 27550 (+198 Mio)
+      27335.80  GAMMA_FLIP 27335.8 (compounded)
+      27175.00  GEX_TOP 27175 (-65 Mio, compounded)
+      27000.00  MVC/PUT_WALL/GEX_TOP 27000 (-430 Mio)
+  SPX:
+       7308.10  Implied oben 7308
+       7250.00  Node 7250
+       7200.00  MVC 7200 (+636 Mio) | Node 7200 | Range oben 7200
+       7185.00  Node 7185
+       7168.30  GAMMA FLIP 7168
+       7150.00  SPX-PIVOT All-Expiry 7150 (+771 Mio) | Node 7150 | Range unten 7150
+       7100.00  CALL_WALL 7100 (-493 Mio) | PUT_WALL 7100 (-493 Mio) | Node 7100
+       7060.90  Implied unten 7061
+  VIX:
+         23.00  VIX positiver Node 23
+         21.00  VIX positiver Node 21
+         20.00  VIX negativer Node 20
+Dasselbe als Skript: Datei *_TradingView.pine -> in TradingView unten 'Pine Editor' oeffnen, Inhalt einfuegen, 'Zum Chart hinzufuegen'. Es zeichnet nur auf QQQ, NDX, SPX und VIX und nur fuer diesen Tag.
