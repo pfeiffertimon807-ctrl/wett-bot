@@ -27,7 +27,7 @@ Level (QQQ/NDX, nach Prioritaet):
   - QQQ 680 (pivot/call_wall DEX, +240 Mio)
   - NDX 28050 (mvc/call_wall/gex_top DEX, +500 Mio)
   - QQQ 675 (put_wall/cluster/poi DEX, -281 Mio)
-  - NDX 27840 (put_wall, +23 Mio)
+  - NDX 27850 (put_wall, +31 Mio)
   - QQQ 675.98 (gamma_flip DEX, +0 Mio)
   - NDX 28100 (gex_top, +127 Mio)
   - QQQ 678 (abgelehnt, +75 Mio)
@@ -65,7 +65,7 @@ LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handel
       28100.00  GEX_TOP 28100 (+127 Mio)
       28050.00  MVC/CALL_WALL/GEX_TOP 28050 (+500 Mio, DEX)
       28000.00  GEX_TOP 28000 (+128 Mio, compounded)
-      27840.00  PUT_WALL 27840 (+23 Mio)
+      27850.00  PUT_WALL 27850 (+31 Mio)
       27346.00  GAMMA_FLIP 27346 (compounded)
   SPX:
        7426.90  Implied oben 7427
