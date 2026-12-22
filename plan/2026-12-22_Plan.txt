@@ -23,7 +23,7 @@ Level (QQQ/NDX, nach Prioritaet):
   - NDX 27586.8 (gamma_flip compounded, +0 Mio)
   - QQQ 669 (mvc/put_wall DEX, -283 Mio)
   - NDX 27830 (mvc/call_wall/gex_top, +74 Mio)
-  - QQQ 677 (call_wall, +38 Mio)
+  - QQQ 678 (call_wall, +58 Mio)
   - NDX 27800 (put_wall DEX, -17 Mio)
   - QQQ 674.52 (gamma_flip, +0 Mio)
   - QQQ 663 (poi, -136 Mio)
@@ -58,7 +58,7 @@ LEVEL ZUM EINTRAGEN IN TRADINGVIEW (Kurse in Einheiten des Basiswerts; er handel
   QQQ:
         682.87  Implied oben 682.87
         680.00  VORTAGES_PIVOT 680 (+89 Mio)
-        677.00  CALL_WALL 677 (+38 Mio)
+        678.00  CALL_WALL 678 (+58 Mio)
         674.52  GAMMA_FLIP 674.52
         673.00  POI 673 (-92 Mio, DEX)
         671.00  ABGELEHNT 671 (-34 Mio)
