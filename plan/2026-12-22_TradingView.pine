@@ -10,7 +10,7 @@ plot(heute and tk == "QQQ" ? 670.0000 : na, "QQQ PIVOT 670 (-120 Mio, compounded
 plot(heute and tk == "NDX" ? 27586.8000 : na, "NDX GAMMA_FLIP 27586.8 (compounded)", color=color.purple, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 669.0000 : na, "QQQ MVC/PUT_WALL 669 (-283 Mio, DEX)", color=color.orange, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 27830.0000 : na, "NDX MVC/CALL_WALL/GEX_TOP 27830 (+74 Mio)", color=color.orange, linewidth=2, style=plot.style_linebr)
-plot(heute and tk == "QQQ" ? 678.0000 : na, "QQQ CALL_WALL 678 (+58 Mio)", color=color.green, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "QQQ" ? 678.0000 : na, "QQQ CALL_WALL 678 (+49 Mio)", color=color.green, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 27790.0000 : na, "NDX PUT_WALL 27790 (-7 Mio, DEX)", color=color.red, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 674.5200 : na, "QQQ GAMMA_FLIP 674.52", color=color.purple, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 663.0000 : na, "QQQ POI 663 (-136 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
@@ -45,7 +45,7 @@ if barstate.islast
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 27830.0000, "MVC/CALL_WALL/GEX_TOP 27830 (+74 Mio)", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
     if heute and tk == "QQQ"
-        array.push(marken, label.new(bar_index + 2, 678.0000, "CALL_WALL 678 (+58 Mio)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
+        array.push(marken, label.new(bar_index + 2, 678.0000, "CALL_WALL 678 (+49 Mio)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 27790.0000, "PUT_WALL 27790 (-7 Mio, DEX)", style=label.style_label_left, color=color.new(color.red, 85), textcolor=color.red, size=size.small))
     if heute and tk == "QQQ"
