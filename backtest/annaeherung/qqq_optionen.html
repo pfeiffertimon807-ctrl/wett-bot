@@ -1,197 +1,381 @@
-<!doctype html><html lang='de'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'><meta name='apple-mobile-web-app-title' content='AR Demo'><meta name='theme-color' media='(prefers-color-scheme: light)' content='#f9f9f7'><meta name='theme-color' media='(prefers-color-scheme: dark)' content='#0d0d0d'><link rel='manifest' href='../../manifest.webmanifest'><link rel='apple-touch-icon' href='../../icon.png'><link rel='icon' type='image/png' href='../../icon.png'><title>QQQ-Optionen · D Annäherung - AR Demo</title><style>
-:root{color-scheme:light;--flaeche:#fcfcfb;--ebene:#f9f9f7;--tinte:#0b0b0b;--tinte2:#52514e;--mut:#898781;
+<!doctype html><html lang='de'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-title' content='AR Demo'><meta name='format-detection' content='telephone=no'><meta name='theme-color' media='(prefers-color-scheme: light)' content='#f9f9f7'><meta name='theme-color' media='(prefers-color-scheme: dark)' content='#0d0d0d'><link rel='manifest' href='../../manifest.webmanifest'><link rel='apple-touch-icon' href='../../icon.png'><link rel='icon' type='image/png' href='../../icon.png'><title>QQQ-Optionen, Variante D - AR Demo</title><style>
+:root{color-scheme:light;--flaeche:#fcfcfb;--ebene:#f9f9f7;--tinte:#0b0b0b;--tinte2:#52514e;--mut:#6f6d67;
 --gitter:#e1e0d9;--achse:#c3c2b7;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--pos:#2a78d6;--neg:#e34948;--null:#f0efec;
---rand:rgba(11,11,11,.10);--gut:#006300;--schlecht:#d03b3b;--q1:#cde2fb;--q2:#9ec5f4;--q3:#5598e7;--q4:#256abf;
---q5:#104281}
+--rand:rgba(11,11,11,.10);--gut:#08694c;--schlecht:#c62828;--gewinn:#1b9e77;--verlust:#c62828;--link:#1a5fb4;
+--warn:#8a5a00;--druck:rgba(11,11,11,.06);--q1:#cde2fb;--q2:#9ec5f4;--q3:#5598e7;--q4:#256abf;--q5:#104281;
+--t1:34px;--t2:20px;--t3:17px;--t4:16px;--t5:13px;--t6:11px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--flaeche:#1a1a19;--ebene:#0d0d0d;
---tinte:#f0efec;--tinte2:#c3c2b7;--mut:#898781;--gitter:#2c2c2a;--achse:#383835;--s1:#3987e5;--s2:#d95926;--s3:#199e70;
---pos:#3987e5;--neg:#e66767;--null:#383835;--rand:rgba(255,255,255,.10);--gut:#0ca30c;--schlecht:#e66767;
+--tinte:#f0efec;--tinte2:#c3c2b7;--mut:#9b9992;--gitter:#2c2c2a;--achse:#484844;--s1:#3987e5;--s2:#d95926;--s3:#199e70;
+--pos:#3987e5;--neg:#e66767;--null:#383835;--rand:rgba(255,255,255,.12);--gut:#45c29f;--schlecht:#f07c7c;
+--gewinn:#35b096;--verlust:#db5654;--link:#6cb0f5;--warn:#e0a93b;--druck:rgba(255,255,255,.10);
 --q1:#184f95;--q2:#256abf;--q3:#3987e5;--q4:#6da7ec;--q5:#9ec5f4}}
 :root[data-theme="dark"]{color-scheme:dark;--flaeche:#1a1a19;--ebene:#0d0d0d;--tinte:#f0efec;--tinte2:#c3c2b7;
---mut:#898781;--gitter:#2c2c2a;--achse:#383835;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--pos:#3987e5;--neg:#e66767;
---null:#383835;--rand:rgba(255,255,255,.10);--gut:#0ca30c;--schlecht:#e66767;--q1:#184f95;--q2:#256abf;--q3:#3987e5;
---q4:#6da7ec;--q5:#9ec5f4}
+--mut:#9b9992;--gitter:#2c2c2a;--achse:#484844;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--pos:#3987e5;--neg:#e66767;
+--null:#383835;--rand:rgba(255,255,255,.12);--gut:#45c29f;--schlecht:#f07c7c;--gewinn:#35b096;--verlust:#db5654;
+--link:#6cb0f5;--warn:#e0a93b;--druck:rgba(255,255,255,.10);--q1:#184f95;--q2:#256abf;--q3:#3987e5;--q4:#6da7ec;
+--q5:#9ec5f4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ebene);color:var(--tinte);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}h3{font-size:15px;margin:0 0 6px}
-p{margin:6px 0}.mut{color:var(--tinte2)}
-.karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:10px;padding:14px 16px;margin:10px 0}
-.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-.kachel{background:var(--flaeche);border:1px solid var(--rand);border-radius:10px;padding:10px 12px}
-.kachel span{display:block;color:var(--tinte2);font-size:13px}.kachel b{display:block;font-size:22px;font-weight:600}
-.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+body{margin:0;background:var(--ebene);color:var(--tinte);font:var(--t4)/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:var(--t2);margin:0 0 4px;line-height:1.25}h2{font-size:var(--t2);margin:32px 0 10px;line-height:1.25}
+h3{font-size:var(--t3);margin:0 0 8px;line-height:1.3}
+p{margin:8px 0}a{color:var(--link)}
+.mut,.erkl,.klein{color:var(--tinte2);font-size:var(--t5);line-height:1.45}
+.karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:14px;padding:14px 16px;margin:10px 0}
+.karte>:first-child{margin-top:0}.karte>:last-child{margin-bottom:0}
+.kacheln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.kachel{background:var(--flaeche);border:1px solid var(--rand);border-radius:14px;padding:10px 12px;min-width:0}
+.kachel span,.kachel small{display:block;color:var(--tinte2);font-size:var(--t5);line-height:1.35}
+.kachel b{display:block;font-size:var(--t2);font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (min-width:700px){.kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kacheln.k4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}.raster>.karte{margin:0}
 svg{display:block;width:100%;height:auto;overflow:visible}
-svg text{fill:var(--tinte2);font:12px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-svg .klein{font-size:11px}svg .stark{fill:var(--tinte);font-weight:600}
+svg text{fill:var(--tinte2);font:12.5px system-ui,-apple-system,"Segoe UI",sans-serif;
+font-size:calc(12.5px*var(--s,1));font-variant-numeric:tabular-nums}
+svg path,svg line,svg rect,svg circle{vector-effect:non-scaling-stroke}
+svg .stark{fill:var(--tinte);font-weight:600;paint-order:stroke;stroke:var(--flaeche);stroke-width:3px;stroke-linejoin:round}
+svg .halo{paint-order:stroke;stroke:var(--flaeche);stroke-width:4px;stroke-linejoin:round}
+svg .weiss{fill:#fff}
+svg[data-linien],svg[data-waerme]{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair}
 .gitter{stroke:var(--gitter);stroke-width:1}.achse{stroke:var(--achse);stroke-width:1}
 .kreuz{stroke:var(--mut);stroke-width:1;display:none;pointer-events:none}
-.zeile{fill:transparent}.zeile:hover,.zeile:focus{fill:var(--rand);outline:none}
-.legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 8px;font-size:13px;color:var(--tinte2)}
+.zeile{fill:transparent}.zeile:hover,.zeile:focus{fill:var(--druck);outline:none}
+.legende{display:flex;flex-wrap:wrap;gap:4px 16px;margin:2px 0 8px;font-size:var(--t5);color:var(--tinte2)}
+.legende b{color:var(--tinte);font-weight:600;font-variant-numeric:tabular-nums}
 .legende i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legende i.strich{height:0;border-radius:0;border-top:3px dashed}
 .legende i.feld{height:10px;width:12px;border-radius:2px}
-table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
-th,td{border-bottom:1px solid var(--gitter);padding:4px 6px;text-align:right;vertical-align:top}
-th:first-child,td:first-child{text-align:left}th{color:var(--tinte2);font-weight:600}
-.tabelle{overflow-x:auto}details{margin:8px 0}summary{cursor:pointer;color:var(--tinte2)}
-pre{white-space:pre-wrap;font-size:12px;background:var(--flaeche);border:1px solid var(--rand);border-radius:8px;
-padding:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:var(--t5);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--gitter);padding:7px 8px;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{color:var(--tinte2);font-weight:600}
+tr:last-child>td,tr:last-child>th{border-bottom:0}
+table.text th,table.text td,.links{text-align:left}
+.tabelle{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabelle.wisch{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);
+mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.tabelle.wisch.ende{-webkit-mask-image:none;mask-image:none}
+.wisch-text{color:var(--tinte2);font-size:var(--t5);margin:10px 0 -4px;text-align:right}
+.breitbild{overflow-x:auto;-webkit-overflow-scrolling:touch}.breitbild>svg{min-width:900px}
+.breitbild svg[data-linien],.breitbild svg[data-waerme]{touch-action:auto}
+details{margin:8px 0}summary{cursor:pointer;color:var(--link);min-height:44px;display:flex;align-items:center;gap:8px;
+list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mut);
+border-bottom:2px solid var(--mut);transform:rotate(45deg);margin-right:4px}
+details[open]>summary::after{transform:rotate(225deg)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--t5);background:var(--flaeche);border:1px solid var(--rand);
+border-radius:10px;padding:12px}
 .gut{color:var(--gut)}.schlecht{color:var(--schlecht)}
-#tip{position:fixed;z-index:9;pointer-events:none;background:var(--flaeche);color:var(--tinte);border:1px solid var(--rand);
-border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);max-width:340px}
-#tip .tt-t{color:var(--tinte2);font-size:12px;margin-bottom:2px}#tip .tt-z{display:flex;align-items:center;gap:6px}
-#tip .tt-z i{display:inline-block;width:12px;height:3px;border-radius:2px}#tip .tt-z span{color:var(--tinte2)}
+.nw{white-space:nowrap}
+table.werte th{font-weight:400;color:var(--tinte2);text-align:left;width:46%;padding-left:0}table.werte td{padding-right:0}
+table.klebt th:first-child,table.klebt td:first-child{position:sticky;left:0;background:var(--flaeche);z-index:1;padding-right:10px}
+ul.protokoll{list-style:none;margin:0;padding:4px 14px;background:var(--flaeche);border:1px solid var(--rand);border-radius:14px}
+ul.protokoll li{padding:8px 0;border-bottom:1px solid var(--gitter);font-size:var(--t5);line-height:1.45;overflow-wrap:anywhere}
+ul.protokoll li:last-child{border-bottom:0}
+.warnrand{border-left:4px solid var(--warn)}.karte ul{margin:6px 0;padding-left:20px}.karte li{margin:4px 0}
+#tip{position:fixed;z-index:40;pointer-events:none;background:var(--flaeche);color:var(--tinte);border:1px solid var(--rand);
+border-radius:10px;padding:8px 12px;font-size:var(--t5);box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:min(340px,calc(100vw - 16px))}
+#tip .tt-t{color:var(--tinte2);margin-bottom:2px}#tip .tt-z{display:flex;align-items:center;gap:6px}
+#tip .tt-z i{flex:none;display:inline-block;width:12px;height:3px;border-radius:2px}#tip .tt-z span{color:var(--tinte2)}
+@media (max-width:520px){.karte{padding:12px}}
 
-html{-webkit-text-size-adjust:100%}
-body{background:var(--ebene);padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(60px + 12px + env(safe-area-inset-top))}
+body{background:var(--ebene);padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
 main{max-width:980px;padding:8px 16px 32px}
-.kopf{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ebene) 88%,transparent);
-backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--gitter);
-padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
-.kopf-in{max-width:980px;margin:0 auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.kopf h1{font-size:18px;margin:0}.kopf .app{color:var(--tinte2);font-size:13px;font-weight:600}
-.kopf .stand{color:var(--tinte2);font-size:12.5px;margin-left:auto}
-.leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--flaeche) 94%,transparent);
-backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--gitter);
-padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}
-.leiste a{flex:1;max-width:120px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;
-color:var(--mut);text-decoration:none;font-size:10.5px;padding:4px 0;border-radius:10px}
-.leiste a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.leiste a.aktiv{color:var(--s1)}
-h2{font-size:17px;margin:26px 0 8px}h3{font-size:15px;margin:0 0 6px}
-.held{background:var(--flaeche);border:1px solid var(--rand);border-radius:16px;padding:16px 18px;margin:12px 0}
-.held .klein{color:var(--tinte2);font-size:13px}.held .gross{font-size:40px;font-weight:700;line-height:1.15;margin:2px 0}
-.zeile2{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font-size:14px}
-.zeile2 span{color:var(--tinte2)}
-.pille{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid currentColor;
-white-space:nowrap;vertical-align:middle}
-.p-gut{color:var(--gut)}.p-schlecht{color:var(--schlecht)}.p-mut{color:var(--tinte2)}.p-blau{color:var(--s1)}
+h2{margin:32px 0 10px}main>h2:first-child,main>section:first-child{margin-top:12px}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:6px}
+
+/* Kopfzeile: deckend, damit die Uhr des iPhones lesbar bleibt und nichts durchscheint */
+.kopf{position:sticky;top:0;z-index:20;background:var(--ebene);border-bottom:1px solid var(--gitter);
+padding:env(safe-area-inset-top) 16px 0}
+.kopf-in{max-width:948px;height:60px;margin:0 auto;display:flex;align-items:center;gap:4px}
+.kopf-t{min-width:0;flex:1}
+.kopf h1{font-size:var(--t3);line-height:1.25;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kopf .stand{display:block;color:var(--tinte2);font-size:var(--t5);line-height:1.3;white-space:nowrap;overflow:hidden;
+text-overflow:ellipsis}
+.zurueck{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-14px;
+color:var(--link);border-radius:12px}
+.zurueck svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* Tab-Leiste */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--flaeche);border-top:1px solid var(--gitter);
+padding:4px 4px calc(4px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.leiste a{flex:1;max-width:120px;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:2px;color:var(--tinte2);text-decoration:none;font-size:var(--t6);line-height:1.2;border-radius:12px}
+.leiste a svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.leiste a.aktiv{color:var(--link);font-weight:700}.leiste a.aktiv svg{stroke-width:2.4}
+
+/* gedrueckter Zustand fuer alles, was man antippen kann */
+a:active,summary:active,button:active{background:var(--druck);opacity:.75}
+
+/* Hauptzahl, Karten, Kacheln */
+.held{background:var(--flaeche);border:1px solid var(--rand);border-radius:16px;padding:16px;margin:12px 0}
+.held .klein{color:var(--tinte2);font-size:var(--t5)}
+.held .gross{font-size:var(--t1);font-weight:700;line-height:1.15;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.zeile2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:10px 0;
+font-variant-numeric:tabular-nums}
+.zeile2 span{display:block;color:var(--tinte2);font-size:var(--t5);line-height:1.3}.zeile2 b{font-weight:600}
+.held .erkl:last-child,.karte .erkl:last-child{margin-bottom:0}
+.kachel small{margin-top:2px}
+.kontolink{margin:0}.kontolink a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding-right:12px}
+.opt-zeile{display:flex;justify-content:space-between;gap:14px;margin:.5rem 0}.opt-zeile b{white-space:nowrap}
+@media (max-width:360px){table.vergleich th,table.vergleich td{padding-left:5px;padding-right:5px}}
+.guete+.guete{border-top:1px solid var(--rand);padding-top:.7rem;margin-top:.8rem}
+.guete p{margin:.25rem 0}
+.karte .liste,.karte .zeitleiste,.karte .wege,.karte .bewertung{padding-left:0;margin-top:0}
+.karte .liste>li,.karte .wege>li,.karte .zeitleiste>li{margin-top:0;margin-bottom:0}
+table.eng td,table.eng th{white-space:nowrap;padding-left:6px;padding-right:0}
+.karte svg{max-width:660px;margin:0 auto}
+@media (min-width:700px){.zeile2{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.zwei>*{margin:0}}
+
+/* Farbiger Rand sagt den Zustand, der Text behaelt seine Farbe */
+.rand-gut{border-left:4px solid var(--gut)}.rand-schlecht{border-left:4px solid var(--schlecht)}
+.rand-warn{border-left:4px solid var(--warn)}.rand-blau{border-left:4px solid var(--link)}
+.fazit{border:1px solid var(--rand);border-left-width:4px;border-left-color:var(--link);padding:12px 14px;
+background:var(--flaeche);border-radius:14px;margin:10px 0}
+.fazit.rand-gut{border-left-color:var(--gut)}.fazit.rand-schlecht{border-left-color:var(--schlecht)}
+.fazit.rand-warn{border-left-color:var(--warn)}
+
+.pille{display:inline-block;border-radius:999px;padding:2px 9px;font-size:var(--t5);line-height:1.35;font-weight:600;
+border:1px solid currentColor;white-space:nowrap;vertical-align:middle}
+.p-gut{color:var(--gut)}.p-schlecht{color:var(--schlecht)}.p-mut{color:var(--tinte2)}.p-blau{color:var(--link)}
+.p-warn{color:var(--warn)}
+.lang{white-space:normal;border-radius:10px}
+
+/* Tasten und Verweise mit voller Tippflaeche */
+.taste{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;
+border:1px solid var(--rand);background:var(--flaeche);color:var(--link);font:inherit;font-weight:600;line-height:1.2;
+text-decoration:none;cursor:pointer}
+.tasten{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.wege{list-style:none;margin:10px 0;padding:0;background:var(--flaeche);border:1px solid var(--rand);border-radius:14px;
+overflow:hidden}
+.wege li+li{border-top:1px solid var(--gitter)}
+.wege a{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;color:var(--tinte);text-decoration:none}
+.wege a>span{flex:1;min-width:0}.wege small{display:block;color:var(--tinte2);font-size:var(--t5);line-height:1.35}
+.wege a::after{content:'';flex:none;width:8px;height:8px;border-top:2px solid var(--mut);border-right:2px solid var(--mut);
+transform:rotate(45deg)}
+.wege .betrag{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.wege .ohne-ziel{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px}.wege .ohne-ziel>span{flex:1}
+.blaettern{display:flex;justify-content:space-between;gap:8px;margin:12px 0}
+.blaettern .taste{flex:1;max-width:48%}.blaettern .leer-platz{flex:1}
+
+/* Auswahlleiste (Maerkte, Varianten, Abschnitte): eine Zeile, seitlich wischbar */
+.anker,.segmente{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+margin:10px -16px;padding:2px 16px}
+.anker::-webkit-scrollbar,.segmente::-webkit-scrollbar{display:none}
+.anker a,.segmente a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;
+border:1px solid var(--rand);background:var(--flaeche);color:var(--tinte2);text-decoration:none;font-size:var(--t4);
+white-space:nowrap}
+.segmente a.aktiv{background:var(--link);border-color:var(--link);color:var(--flaeche);font-weight:600}
+
+/* Pruefstufen (Heute) */
 .stufen{display:grid;gap:10px}
-.stufe{background:var(--flaeche);border:1px solid var(--rand);border-radius:12px;padding:12px 14px}
+.stufe{background:var(--flaeche);border:1px solid var(--rand);border-radius:14px;padding:12px 14px}
 .stufe .kopfzeile{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
-.stufe .nr{font-weight:700}.stufe p{margin:6px 0 0;font-size:14px}.stufe .erkl{color:var(--tinte2);font-size:13px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{font-size:12px;border:1px solid var(--gitter);border-radius:8px;padding:2px 7px;color:var(--tinte2)}
-.chip b{color:var(--tinte)}
-.leiter{position:relative;height:30px;margin:12px 0 4px}
+.stufe .nr{font-weight:700;font-size:var(--t3)}.stufe p{margin:8px 0 0}
+.stufe details{margin:4px 0 -8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:var(--t5);border:1px solid var(--gitter);border-radius:8px;padding:3px 8px;color:var(--tinte2)}
+.chip b{color:var(--tinte);font-variant-numeric:tabular-nums}
+
+/* Kurs zwischen Stop und Ziel */
+.leiter{position:relative;height:30px;margin:14px 8px 0}
 .leiter .bahn{position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:var(--gitter)}
-.leiter .marke{position:absolute;top:4px;width:2px;height:22px;background:var(--mut)}
+.leiter .marke{position:absolute;top:5px;width:2px;height:20px;margin-left:-1px;background:var(--mut)}
+.leiter .marke.haupt{width:3px;background:var(--link)}
 .leiter .kurs{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--tinte);
 border:2px solid var(--flaeche)}
-.leiter-text{display:flex;justify-content:space-between;font-size:12px;color:var(--tinte2)}
-.fortschritt{height:8px;border-radius:4px;background:var(--gitter);overflow:hidden;margin:8px 0 4px}
-.fortschritt i{display:block;height:100%;background:var(--s1);border-radius:4px}
-.protokoll{list-style:none;padding:0;margin:0}
-.protokoll li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--gitter);font-size:14px}
-.protokoll .uhr{color:var(--tinte2);font-variant-numeric:tabular-nums}
-.protokoll .was{font-weight:600}.protokoll .erkl{color:var(--tinte2);font-size:13px}
-.leer{color:var(--tinte2);font-size:14px}
-.zeitleiste{list-style:none;padding:0;margin:0}
-.zeitleiste li{padding:8px 0 8px 18px;border-left:2px solid var(--gitter);position:relative;font-size:14px}
-.zeitleiste li::before{content:'';position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;
-background:var(--mut)}
-.zeitleiste li.gut::before{background:var(--gut)}.zeitleiste li.schlecht::before{background:var(--schlecht)}
-.zeitleiste .dat{color:var(--tinte2);font-size:12.5px;margin-right:6px}
-a{color:var(--s1)}
-.erklaer p{margin:8px 0}.erklaer li{margin:4px 0}
-.karte svg{max-width:760px;margin:0 auto}
-.status-karte{background:var(--flaeche);border:1px solid var(--rand);border-left:4px solid var(--s1);
-border-radius:14px;padding:14px 16px;margin:10px 0 14px}
-.status-karte.gut{border-left-color:var(--gut)}
-.status-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.status-kopf h2{font-size:16px;margin:0;line-height:1.3}
-.status-karte p{margin:6px 0;font-size:14px;line-height:1.45}
-.ziel-raster{display:grid;gap:6px 12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:8px 0 2px}
-.ziel-raster div{font-size:12.5px;color:var(--tinte2);border:1px solid var(--gitter);border-radius:8px;padding:5px 9px}
-.ziel-raster b{color:var(--tinte)}
-.fortschritt-zeile{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:13.5px;
-margin:8px 0 2px}
-.fortschritt-zeile .fortschritt{grid-column:1/3;margin:2px 0 0}
-.fortschritt-zeile .zahl{font-weight:700;font-variant-numeric:tabular-nums}
-.fortschritt-zeile .erkl{grid-column:1/3;color:var(--tinte2);font-size:12px}
-.status-warn{background:var(--flaeche);border:1px solid var(--rand);border-left:4px solid var(--schlecht);
-border-radius:12px;padding:10px 14px;margin:8px 0 12px;font-size:13.5px}
-.status-warn ul{margin:6px 0 4px 18px;padding:0}.status-warn li{margin:2px 0}
-.status-warn p{margin:4px 0}
+.leiter-text{position:relative;height:36px;margin:0 8px;font-size:var(--t5);line-height:1.35;color:var(--tinte2);
+font-variant-numeric:tabular-nums}
+.leiter-text span{position:absolute;top:0;white-space:nowrap}.leiter-text b{display:block;color:var(--tinte);font-weight:600}
 
-tr.falle td{font-weight:700;background:rgba(127,127,127,.14)}
+.fortschritt{height:8px;border-radius:4px;background:var(--gitter);overflow:hidden;margin:6px 0}
+.fortschritt i{display:block;height:100%;background:var(--s1);border-radius:4px}
+.fortschritt-zeile{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;margin:8px 0}
+.fortschritt-zeile .fortschritt{grid-column:1/3}
+.fortschritt-zeile .zahl{font-weight:600;font-variant-numeric:tabular-nums}
+.fortschritt-zeile .erkl{grid-column:1/3}
+
+.leer{color:var(--tinte2)}
+.zeitleiste{list-style:none;padding:0;margin:0}
+.zeitleiste li{padding:8px 0 8px 20px;border-left:2px solid var(--gitter);margin-left:5px!important;position:relative}
+.zeitleiste li::before{content:'';position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;
+background:var(--mut)}
+.zeitleiste li.punkt-gut::before{background:var(--gut)}.zeitleiste li.punkt-schlecht::before{background:var(--schlecht)}
+.zeitleiste .dat{display:block;color:var(--tinte2);font-size:var(--t5)}
+.erklaer p{margin:10px 0}.erklaer li{margin:6px 0}.erklaer ol,.erklaer ul{padding-left:22px}
+
+/* Zustand des Projekts und Hinweise */
+.status-karte{background:var(--flaeche);border:1px solid var(--rand);border-left:4px solid var(--link);border-radius:14px;
+padding:12px 14px;margin:12px 0}
+.status-karte.rand-gut{border-left-color:var(--gut)}
+.status-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.status-kopf h2{font-size:var(--t3);margin:0;line-height:1.3;flex:1 1 200px}
+.status-karte p{margin:6px 0}.status-karte details{margin:0 0 -8px}
+.ziel-raster{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:8px 0}
+.ziel-raster div{font-size:var(--t5);line-height:1.4;color:var(--tinte2);border:1px solid var(--gitter);border-radius:10px;
+padding:8px 10px}.ziel-raster b{color:var(--tinte)}
+.status-warn{background:var(--flaeche);border:1px solid var(--rand);border-left:4px solid var(--warn);border-radius:14px;
+padding:2px 14px;margin:10px 0}
+.status-warn>summary{color:var(--tinte)}.status-warn ul{margin:0 0 10px;padding-left:20px}.status-warn li{margin:4px 0}
+
+/* Listen mit Aufklappern (Trades, Tage) */
+.liste{list-style:none;padding:0;margin:0}
+.liste>li{border-bottom:1px solid var(--gitter)}.liste>li:last-child{border-bottom:0}
+.liste details{margin:0}
+.liste summary{display:grid;grid-template-columns:1fr auto 14px;gap:2px 10px;align-items:center;padding:10px 0;
+color:var(--tinte);min-height:52px}
+.liste summary::after{grid-column:3;grid-row:1/3;margin:0;justify-self:end}
+.liste .titel{grid-column:1;font-weight:600}.liste .titel .pille{margin-left:2px}
+.liste .betrag{grid-column:2;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.liste .unter{grid-column:1/3;color:var(--tinte2);font-size:var(--t5);line-height:1.4}
+.innen{padding:0 0 14px}.innen p{margin:8px 0}
+.stufe-z{padding:7px 0;border-top:1px solid var(--gitter)}
+.stufe-z b{display:block;color:var(--tinte2);font-weight:600;font-size:var(--t5)}
+@media (min-width:700px){.stufe-z{display:grid;grid-template-columns:170px 1fr;gap:12px}}
+.balken-g{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:8px 0}
+.balken-g i{display:block;height:6px;border-radius:3px;background:var(--s1);margin-top:4px}
+.balken-g b{font-variant-numeric:tabular-nums}
+.rueckblick{margin:10px 0}
+
+/* Tabellen: Zahlen rechts, Text links; auf dem Handy wird ein breiter Regeltext zur gestapelten Liste */
+code{font:var(--t5)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+@media (max-width:620px){
+table.stapel,table.stapel tbody{display:block}table.stapel tr:first-child:not(.daten){display:none}
+table.stapel tr{display:block;padding:10px 0;border-bottom:1px solid var(--gitter)}table.stapel tr:last-child{border-bottom:0}
+table.stapel td{display:block;border:0;padding:1px 0;text-align:left}
+table.stapel td:first-child{font-weight:600}
+table.stapel td[data-kopf]::before{content:attr(data-kopf) ': ';color:var(--tinte2)}}
+
 :root{--k1:#2a78d6;--k2:#eb6834;--k3:#1baf7a;--k4:#eda100;--k5:#e87ba4;--k6:#008300;--k7:#6250d6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k1:#3987e5;--k2:#d95926;--k3:#199e70;
 --k4:#c98500;--k5:#d55181;--k6:#2ea043;--k7:#9085e9}}
 :root[data-theme="dark"]{--k1:#3987e5;--k2:#d95926;--k3:#199e70;--k4:#c98500;--k5:#d55181;--k6:#2ea043;--k7:#9085e9}
+tr.falle td{font-weight:700;background:var(--druck)}
 .punkt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
-.raster2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.mini{background:var(--flaeche);border:1px solid var(--rand);border-radius:12px;padding:10px 12px}
-.mini h3{font-size:14px;margin:0 0 2px}.mini .wert{font-size:13px;color:var(--tinte2)}
-.tabelle td.links,.tabelle th.links{text-align:left}
-.urteil{font-size:12px;color:var(--tinte2);white-space:nowrap}
-.hinweisbox,.warnbox{border:1px solid var(--rand);border-left:3px solid var(--s1);padding:10px 12px;
-background:var(--flaeche);border-radius:10px;margin:10px 0;font-size:14px;color:var(--tinte)}
-.warnbox{border-left-color:var(--schlecht)}
-.stufenzeile{display:grid;grid-template-columns:110px 1fr 54px;align-items:center;gap:8px;font-size:13px;margin:3px 0}
-.stufenzeile .bahn{height:16px;background:var(--gitter);border-radius:4px;overflow:hidden}
-.stufenzeile .bahn i{display:block;height:100%;border-radius:0 4px 4px 0}
-.stufenzeile b{text-align:right;font-variant-numeric:tabular-nums}
-.variante{display:inline-flex;align-items:center;gap:5px;border-radius:7px;padding:1px 8px;font-size:12.5px;
-font-weight:700;white-space:nowrap;vertical-align:middle;border:1.5px solid var(--tinte)}
-.variante.v-annaeherung{background:transparent;color:var(--tinte);border-style:double;border-width:3px}
-.variante.v-annaeherung2{background:var(--s1);border-color:var(--s1);color:#fff}
-.segmente{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
-.segmente a{text-decoration:none;color:var(--tinte2);border:1px solid var(--gitter);border-radius:9px;padding:5px 10px;
-font-size:13px;background:var(--flaeche)}
-.segmente a.aktiv{color:var(--tinte);border-color:var(--tinte);font-weight:700}
-.bewertung{list-style:none;padding:0;margin:6px 0}
-.bewertung li{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:4px 0;font-size:14px}
-.bewertung .zeichen{font-weight:800;text-align:center;border-radius:50%;width:20px;height:20px;line-height:20px;
-font-size:12px;color:#fff}
-.bw-gut .zeichen{background:#15803d}.bw-schlecht .zeichen{background:#c93636}
-.bw-offen .zeichen{background:#e5a50a;color:#0b0b0b}.bw-info .zeichen{background:#6b6a65}
-.variantenkarte{background:var(--flaeche);border:1px solid var(--rand);border-radius:12px;padding:12px 14px;margin:10px 0}
-.variantenkarte.v-annaeherung{border-left:5px double var(--tinte)}
-.variantenkarte.v-annaeherung2{border-left:5px solid var(--s1)}
-.vg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 6px}
-.vg-box{background:var(--ebene);border:1px solid var(--rand);border-radius:12px;padding:10px 12px}
-.vg-box.v-annaeherung{border-left:4px double var(--tinte)}
-.vg-box.v-annaeherung2{border-left:4px solid var(--s1)}
-.vg-box .vg-kopf{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;flex-wrap:wrap}
-.vg-box .vg-zahl{font-size:26px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
-.vg-box .vg-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--tinte2);margin-top:4px;
-font-variant-numeric:tabular-nums}
-.vg-box .vg-meta b{color:var(--tinte)}
-details.aufklapp{background:var(--flaeche);border:1px solid var(--rand);border-radius:12px;padding:10px 14px;margin:10px 0}
-details.aufklapp>summary{font-weight:600;color:var(--tinte);font-size:14px}
-details.aufklapp[open]>summary{margin-bottom:8px}
-</style></head><body><header class='kopf'><div class='kopf-in'><span class='app'>AR Demo</span><h1>QQQ-Optionen · D Annäherung</h1><span class='stand'>Stand 22.12. 18:11 ET</span></div></header><main><nav class='segmente'><a href='../../backtest.html'>&larr; Vergleich</a><a href='../annaeherung.html'>Variante D</a></nav><nav class='segmente'><a href='../annaeherung2/qqq_optionen.html' class=''>E &middot; Annäherung 2</a><a href='../annaeherung/qqq_optionen.html' class='aktiv'>D &middot; Annäherung</a></nav><div class='variantenkarte v-annaeherung'><p><span class='variante v-annaeherung'>D &middot; Annäherung</span> <b><span class='punkt' style='background:var(--k3)'></span>QQQ-Optionen</b></p><h3>Bewertung</h3><ul class='bewertung'><li class='bw-info'><span class='zeichen' role='img' aria-label='Hinweis' title='Hinweis'>i</span><span>26 Optionstrades auf die NQ-Signale, Ergebnis -1.920 $, Trefferquote 42 %.</span></li><li class='bw-offen'><span class='zeichen' role='img' aria-label='offen' title='offen'>?</span><span>Für eine Aussage über die Optionen sind viel mehr Trades nötig.</span></li></ul><div class='tabelle'><table><tr><th>Variante</th><th>Trades</th><th>Treffer</th><th>Ø R</th><th>Ergebnis</th></tr><tr><td class='links'><span class='variante v-annaeherung2'>E &middot; Annäherung 2</span></td><td>27</td><td>33 %</td><td>-</td><td class='schlecht'>-1.998 $</td></tr><tr><td class='links'><span class='variante v-annaeherung'>D &middot; Annäherung</span></td><td>26</td><td>42 %</td><td>-</td><td class='schlecht'>-1.920 $</td></tr></table></div></div><div class='held'><div class='klein'><span class='punkt' style='background:var(--k3)'></span>QQQ-Optionen &middot; 5 Kontrakte je Trade &middot; Privatkonto</div><div class='gross schlecht'>-1.920 $</div><div class='zeile2'><div><span>bewertete Trades</span> 26</div><div><span>Treffer</span> 42 %</div><div><span>ohne Preis</span> 1</div></div><p class='erkl'>Kap. 42: Seit November kauft er zusätzlich QQQ-0DTE-Optionen auf denselben Trade (Beispiel: 5 QQQ-685-Puts, 3,00 -&gt; 5,06 $). Hier: am Strike des Levels, Calls bei Long, Puts bei Short, Kauf zum Minutenkurs beim Einstieg plus halbe Geld-Brief-Spanne, Verkauf mit den NQ-Ausstiegen. Prop-Firmen erlauben keine Optionen; deshalb ein Privatkonto.</p></div><h2>Alle Optionstrades</h2><div class='karte tabelle'><table><tr><th>Tag</th><th>Zeit</th><th>Richtung</th><th class='links'>Optionen</th><th>Optionen $</th><th>MNQ $</th></tr><tr><td><a href='../tag-2026-10-19.html'>Mo 19.10.</a></td><td>10:17-10:18</td><td>Long</td><td class='links'>5 QQQ 720 Calls 0DTE: Einstieg 2.36, Ausstiege 5@2.74</td><td class='gut'>+158,00 $</td><td class='gut'>+275,00 $</td></tr><tr><td><a href='../tag-2026-10-19.html'>Mo 19.10.</a></td><td>10:46-10:51</td><td>Long</td><td class='links'>5 QQQ 720 Calls 0DTE: Einstieg 2.68, Ausstiege 5@2.38</td><td class='schlecht'>-181,80 $</td><td class='schlecht'>-204,00 $</td></tr><tr><td><a href='../tag-2026-10-22.html'>Do 22.10.</a></td><td>09:42-09:45</td><td>Short</td><td class='links'>5 QQQ 714 Puts 0DTE: Einstieg 3.17, Ausstiege 5@3.54</td><td class='gut'>+144,95 $</td><td class='gut'>+247,50 $</td></tr><tr><td><a href='../tag-2026-10-22.html'>Do 22.10.</a></td><td>09:48-09:49</td><td>Short</td><td class='links'>5 QQQ 714 Puts 0DTE: Einstieg 3.80, Ausstiege 5@3.03</td><td class='schlecht'>-425,65 $</td><td class='schlecht'>-173,00 $</td></tr><tr><td><a href='../tag-2026-10-26.html'>Mo 26.10.</a></td><td>09:42-09:42</td><td>Long</td><td class='links'>5 QQQ 708 Calls 0DTE: Einstieg 2.76, Ausstiege 5@2.90</td><td class='gut'>+35,20 $</td><td class='gut'>+280,50 $</td></tr><tr><td><a href='../tag-2026-10-26.html'>Mo 26.10.</a></td><td>09:55-09:56</td><td>Long</td><td class='links'>5 QQQ 707 Calls 0DTE: Einstieg 3.18, Ausstiege 5@2.46</td><td class='schlecht'>-394,70 $</td><td class='schlecht'>-219,00 $</td></tr><tr><td><a href='../tag-2026-10-27.html'>Di 27.10.</a></td><td>09:38-09:40</td><td>Long</td><td class='links'>5 QQQ 716 Calls 0DTE: Einstieg 2.61, Ausstiege 5@3.16</td><td class='gut'>+239,65 $</td><td class='gut'>+250,50 $</td></tr><tr><td><a href='../tag-2026-10-28.html'>Mi 28.10.</a></td><td>15:16-15:16</td><td>Short</td><td class='links'>5 QQQ 723 Puts 0DTE: Einstieg 2.17, Ausstiege 5@2.31</td><td class='gut'>+41,10 $</td><td class='gut'>+280,50 $</td></tr><tr><td><a href='../tag-2026-10-28.html'>Mi 28.10.</a></td><td>15:17-15:17</td><td>Short</td><td class='links'>5 QQQ 723 Puts 0DTE: Einstieg 2.34, Ausstiege 5@2.62</td><td class='gut'>+108,70 $</td><td class='gut'>+270,00 $</td></tr><tr><td><a href='../tag-2026-11-10.html'>Di 10.11.</a></td><td>10:19-10:19</td><td>Long</td><td class='links'>5 QQQ 678 Calls 0DTE: Einstieg 2.63, Ausstiege 5@2.60</td><td class='schlecht'>-47,65 $</td><td class='gut'>+280,50 $</td></tr><tr><td><a href='../tag-2026-11-11.html'>Mi 11.11.</a></td><td>09:47-09:51</td><td>Short</td><td class='links'>5 QQQ 685 Puts 0DTE: Einstieg 2.82, Ausstiege 5@2.43</td><td class='schlecht'>-227,75 $</td><td class='schlecht'>-196,00 $</td></tr><tr><td><a href='../tag-2026-11-12.html'>Do 12.11.</a></td><td>09:54-09:54</td><td>Long</td><td class='links'>5 QQQ 687 Calls 0DTE: Einstieg 3.38, Ausstiege 5@3.08</td><td class='schlecht'>-188,80 $</td><td class='schlecht'>-258,50 $</td></tr><tr><td><a href='../tag-2026-11-12.html'>Do 12.11.</a></td><td>10:08-10:08</td><td>Long</td><td class='links'>5 QQQ 685 Calls 0DTE: Einstieg 2.97, Ausstiege 5@2.51</td><td class='schlecht'>-263,90 $</td><td class='schlecht'>-258,50 $</td></tr><tr><td><a href='../tag-2026-11-16.html'>Mo 16.11.</a></td><td>09:49-09:49</td><td>Short</td><td class='links'>5 QQQ 670 Puts 0DTE: Einstieg 3.81, Ausstiege 5@3.26</td><td class='schlecht'>-316,85 $</td><td class='schlecht'>-252,00 $</td></tr><tr><td><a href='../tag-2026-11-19.html'>Do 19.11.</a></td><td>09:48-09:49</td><td>Short</td><td class='links'>5 QQQ 675 Puts 0DTE: Einstieg 5.38, Ausstiege 5@4.19</td><td class='schlecht'>-649,35 $</td><td class='schlecht'>-185,00 $</td></tr><tr><td><a href='../tag-2026-11-19.html'>Do 19.11.</a></td><td>10:09-10:10</td><td>Short</td><td class='links'>5 QQQ 673 Puts 0DTE: Einstieg 4.42, Ausstiege 5@4.90</td><td class='gut'>+186,90 $</td><td class='gut'>+94,50 $</td></tr><tr><td><a href='../tag-2026-11-27.html'>Fr 27.11.</a></td><td>09:45-09:45</td><td>Short</td><td class='links'>5 QQQ 640 Puts 0DTE: Einstieg 3.15, Ausstiege 5@3.15</td><td class='schlecht'>-38,00 $</td><td class='gut'>+280,50 $</td></tr><tr><td><a href='../tag-2026-11-27.html'>Fr 27.11.</a></td><td>09:54-09:55</td><td>Short</td><td class='links'>5 QQQ 640 Puts 0DTE: Einstieg 3.19, Ausstiege 5@2.80</td><td class='schlecht'>-231,45 $</td><td class='schlecht'>-173,00 $</td></tr><tr><td><a href='../tag-2026-12-02.html'>Mi 02.12.</a></td><td>10:28-10:29</td><td>Short</td><td class='links'>5 QQQ 664 Puts 0DTE: Einstieg 2.51, Ausstiege 5@2.82</td><td class='gut'>+121,85 $</td><td class='gut'>+586,50 $</td></tr><tr><td><a href='../tag-2026-12-03.html'>Do 03.12.</a></td><td>09:39-09:40</td><td>Long</td><td class='links'>5 QQQ 666 Calls 0DTE: Einstieg 3.38, Ausstiege 5@3.87</td><td class='gut'>+202,25 $</td><td class='gut'>+250,00 $</td></tr><tr><td><a href='../tag-2026-12-04.html'>Fr 04.12.</a></td><td>10:12-10:12</td><td>Short</td><td class='links'>5 QQQ 655 Puts 0DTE: kein Optionspreis zum Einstieg</td><td class=''>-</td><td class='schlecht'>-256,00 $</td></tr><tr><td><a href='../tag-2026-12-09.html'>Mi 09.12.</a></td><td>14:24-14:26</td><td>Short</td><td class='links'>5 QQQ 649 Puts 0DTE: Einstieg 4.32, Ausstiege 5@4.15</td><td class='schlecht'>-133,85 $</td><td class='schlecht'>-245,00 $</td></tr><tr><td><a href='../tag-2026-12-11.html'>Fr 11.12.</a></td><td>10:58-10:58</td><td>Long</td><td class='links'>5 QQQ 639 Calls 0DTE: Einstieg 3.27, Ausstiege 5@3.27</td><td class='schlecht'>-39,20 $</td><td class='gut'>+127,50 $</td></tr><tr><td><a href='../tag-2026-12-14.html'>Mo 14.12.</a></td><td>10:18-10:38</td><td>Long</td><td class='links'>5 QQQ 647 Calls 0DTE: Einstieg 2.57, Ausstiege 5@1.85</td><td class='schlecht'>-388,60 $</td><td class='schlecht'>-81,00 $</td></tr><tr><td><a href='../tag-2026-12-16.html'>Mi 16.12.</a></td><td>09:46-09:48</td><td>Short</td><td class='links'>5 QQQ 634 Puts 0DTE: Einstieg 2.94, Ausstiege 5@3.45</td><td class='gut'>+216,55 $</td><td class='gut'>+145,50 $</td></tr><tr><td><a href='../tag-2026-12-16.html'>Mi 16.12.</a></td><td>10:41-10:44</td><td>Short</td><td class='links'>5 QQQ 635 Puts 0DTE: Einstieg 4.15, Ausstiege 5@4.75</td><td class='gut'>+249,00 $</td><td class='gut'>+98,50 $</td></tr><tr><td><a href='../tag-2026-12-21.html'>Mo 21.12.</a></td><td>10:11-10:12</td><td>Short</td><td class='links'>5 QQQ 674 Puts 0DTE: Einstieg 1.63, Ausstiege 5@1.48</td><td class='schlecht'>-97,05 $</td><td class='schlecht'>-268,00 $</td></tr></table></div></main><nav class='leiste'><a href='../../index.html' class=''><svg viewBox='0 0 24 24'><path d='M3 11l9-7 9 7'/><path d='M5 10v10h14V10'/><path d='M10 20v-6h4v6'/></svg><span>Übersicht</span></a><a href='../../heute.html' class=''><svg viewBox='0 0 24 24'><path d='M3 17l5-5 4 4 8-8'/><path d='M14 8h6v6'/></svg><span>Heute</span></a><a href='../../backtest.html' class='aktiv'><svg viewBox='0 0 24 24'><rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/></svg><span>Varianten</span></a><a href='../../strategie.html' class=''><svg viewBox='0 0 24 24'><path d='M5 4h11l3 3v13H5z'/><path d='M9 10h7M9 14h7M9 18h4'/></svg><span>Strategie</span></a><a href='../../daten.html' class=''><svg viewBox='0 0 24 24'><ellipse cx='12' cy='6' rx='7' ry='3'/><path d='M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6'/><path d='M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3'/></svg><span>Daten</span></a></nav><div id='tip' hidden></div><script>(()=>{const tip=document.getElementById('tip');
-function zeigen(x,y,titel,zeilen){tip.replaceChildren();const t=document.createElement('div');t.className='tt-t';
-t.textContent=titel;tip.appendChild(t);for(const z of zeilen){const r=document.createElement('div');r.className='tt-z';
-if(z.f){const k=document.createElement('i');k.style.background=z.f;r.appendChild(k);}const b=document.createElement('b');
-b.textContent=z.w;r.appendChild(b);if(z.n){const s=document.createElement('span');s.textContent=z.n;r.appendChild(s);}
-tip.appendChild(r);}tip.hidden=false;const bw=tip.offsetWidth,bh=tip.offsetHeight;let lx=x+14,ly=y+14;
-if(lx+bw>innerWidth-8)lx=x-bw-14;if(ly+bh>innerHeight-8)ly=y-bh-14;tip.style.left=Math.max(8,lx)+'px';
+.raster2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.mini{background:var(--flaeche);border:1px solid var(--rand);border-radius:14px;padding:12px 14px;min-width:0}
+.mini h3{margin:0 0 2px}.mini .wert{font-size:var(--t5);color:var(--tinte2);margin-bottom:6px}
+.stufenzeile{display:grid;grid-template-columns:122px 1fr 40px;align-items:center;gap:8px;font-size:var(--t5);margin:6px 0}
+.bahn{height:14px;background:var(--null);border-radius:4px;overflow:hidden;position:relative}
+.bahn i{display:block;height:100%;border-radius:0 4px 4px 0}
+.stufenzeile b,.tv-z b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.tv{padding:8px 0;border-bottom:1px solid var(--gitter)}.tv:last-child{border-bottom:0}
+.tv-n{font-size:var(--t5);font-weight:600;line-height:1.35;margin-bottom:4px}
+.tv-z{display:grid;grid-template-columns:16px 1fr 36px;align-items:center;gap:8px;font-size:var(--t5);line-height:1.3;
+margin:3px 0;color:var(--tinte2)}.tv-z b{color:var(--tinte)}.tv-z .bahn{height:10px}
+.tv-z i.v-annaeherung2{background:var(--s1)}
+.tv-z i.v-annaeherung{background:var(--mut)}
+.variante{display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:2px 9px;font-size:var(--t5);line-height:1.35;
+font-weight:600;white-space:nowrap;vertical-align:middle;border:1px solid var(--mut);color:var(--tinte)}
+.variante.v-annaeherung{border-style:dashed}
+.variante.v-annaeherung2{border-color:var(--link);color:var(--link)}
+.variantenkarte{background:var(--flaeche);border:1px solid var(--rand);border-left:4px dashed var(--mut);border-radius:14px;
+padding:14px 16px;margin:10px 0}
+.variantenkarte.v-annaeherung2{border-left:4px solid var(--link)}
+.variantenkarte h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 6px}
+.vg-box{background:var(--ebene);border:1px solid var(--rand);border-radius:12px;padding:10px 12px;min-width:0}
+.vg-zahl{font-size:var(--t2);font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.vg-meta{font-size:var(--t5);line-height:1.45;color:var(--tinte2);font-variant-numeric:tabular-nums}
+.vg-meta b{color:var(--tinte);font-weight:600}
+.bewertung{list-style:none;padding:0!important;margin:8px 0}
+.bewertung li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:5px 0;margin:0}
+.bewertung .zeichen{font-weight:700;text-align:center;border-radius:50%;width:22px;height:22px;line-height:22px;
+font-size:var(--t5);color:#fff}
+.bw-gut .zeichen{background:#08694c}.bw-schlecht .zeichen{background:#c62828}
+.bw-offen .zeichen{background:#e5a50a;color:#0b0b0b}.bw-info .zeichen{background:#5f5d58}
+.db{list-style:none;margin:10px 0;padding:0;background:var(--flaeche);border:1px solid var(--rand);border-radius:14px;
+overflow:hidden}
+.db li+li{border-top:1px solid var(--gitter)}
+.db a,.db .ohne{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 14px;color:var(--tinte);text-decoration:none}
+.db .n{font-weight:600}.db .w{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.db small{grid-column:1/3;color:var(--tinte2);font-size:var(--t5);line-height:1.4}
+.db .bahn{grid-column:1/3;height:8px;margin:4px 0}.db .bahn i{position:absolute;top:0;border-radius:0}
+.db .bahn u{position:absolute;top:0;width:2px;height:100%;background:var(--achse)}
+</style></head><body data-neu=''><header class='kopf'><div class='kopf-in'><a class='zurueck' href='../annaeherung.html' aria-label='Zurück: Variante D'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 4l-8 8 8 8'/></svg></a><div class='kopf-t'><h1>QQQ-Optionen, Variante D</h1><span class='stand'>Stand Mi 23.12., 00:01 Uhr</span></div></div></header><main><nav class='segmente' aria-label='Variante'><a href='../annaeherung2/qqq_optionen.html'>E &middot; Annäherung 2</a><a href='../annaeherung/qqq_optionen.html' class='aktiv' aria-current='page'>D &middot; Annäherung</a></nav><nav class='segmente' aria-label='Konto'><a href='nq.html'><span class='punkt' style='background:var(--k1)'></span>NQ</a><a href='mnq.html'><span class='punkt' style='background:var(--k2)'></span>MNQ</a><a href='qqq_optionen.html' class='aktiv' aria-current='page'><span class='punkt' style='background:var(--k3)'></span>QQQ-Optionen</a><a href='gc.html'><span class='punkt' style='background:var(--k4)'></span>GC</a><a href='mgc.html'><span class='punkt' style='background:var(--k5)'></span>MGC</a><a href='es.html'><span class='punkt' style='background:var(--k6)'></span>ES</a><a href='mes.html'><span class='punkt' style='background:var(--k7)'></span>MES</a></nav><div class='held'><div class='klein'>QQQ-Optionen, 5 Kontrakte je Trade, Privatkonto</div><div class='gross schlecht'>−1.920 $</div><p class='erkl'>Seit November kauft er zusätzlich QQQ-Optionen mit Verfall am selben Tag auf denselben Trade. Hier: am Strike der Marke, Calls bei Long, Puts bei Short, verkauft mit den NQ-Ausstiegen. Prop-Firmen erlauben keine Optionen, deshalb ein Privatkonto.</p></div><div class='kacheln k4'><div class='kachel'><span>Trades</span><b class=''>26</b></div><div class='kachel'><span>Trefferquote</span><b class=''>42 %</b></div><div class='kachel'><span>Schnitt je Trade</span><b class='schlecht'>−74 $</b></div><div class='kachel'><span>Ohne Preis</span><b class=''>1</b><small>nicht gezählt</small></div></div><h2>Bewertung</h2><div class='karte'><ul class='bewertung'><li class='bw-info'><span class='zeichen' role='img' aria-label='Hinweis'>i</span><span>26 Optionstrades auf die NQ-Signale, zusammen −1.920 $, Trefferquote 42 %.</span></li><li class='bw-offen'><span class='zeichen' role='img' aria-label='offen'>?</span><span>Für eine Aussage über die Optionen sind viel mehr Trades nötig.</span></li></ul></div><h2>Vergleich der Varianten</h2><div class='karte'><table class='vergleich'><tr><th></th><th>E (Haupt&shy;variante)</th><th>D (Kontrolle)</th></tr><tr><td>Trades</td><td>27</td><td>26</td></tr><tr><td>Trefferquote</td><td>33 %</td><td>42 %</td></tr><tr><td>Ergebnis</td><td class='schlecht'>−1.998 $</td><td class='schlecht'>−1.920 $</td></tr></table></div><h2>Trades</h2><p class='erkl'>Neueste zuerst.</p><ul class='wege'><li><a href='../tag-2026-12-21.html'><span>Mo 21.12., 16:11 Uhr<small>5 QQQ 674 Puts, gekauft zu 1,63 $, verkauft zu 1,48 $. NQ-Trade dazu −268 $</small></span><b class='betrag schlecht'>−97 $</b></a></li><li><a href='../tag-2026-12-16.html'><span>Mi 16.12., 16:41 Uhr<small>5 QQQ 635 Puts, gekauft zu 4,15 $, verkauft zu 4,75 $. NQ-Trade dazu +98 $</small></span><b class='betrag gut'>+249 $</b></a></li><li><a href='../tag-2026-12-16.html'><span>Mi 16.12., 15:46 Uhr<small>5 QQQ 634 Puts, gekauft zu 2,94 $, verkauft zu 3,45 $. NQ-Trade dazu +146 $</small></span><b class='betrag gut'>+217 $</b></a></li><li><a href='../tag-2026-12-14.html'><span>Mo 14.12., 16:18 Uhr<small>5 QQQ 647 Calls, gekauft zu 2,57 $, verkauft zu 1,85 $. NQ-Trade dazu −81 $</small></span><b class='betrag schlecht'>−389 $</b></a></li><li><a href='../tag-2026-12-11.html'><span>Fr 11.12., 16:58 Uhr<small>5 QQQ 639 Calls, gekauft zu 3,27 $, verkauft zu 3,27 $. NQ-Trade dazu +128 $</small></span><b class='betrag schlecht'>−39 $</b></a></li><li><a href='../tag-2026-12-09.html'><span>Mi 09.12., 20:24 Uhr<small>5 QQQ 649 Puts, gekauft zu 4,32 $, verkauft zu 4,15 $. NQ-Trade dazu −245 $</small></span><b class='betrag schlecht'>−134 $</b></a></li><li><a href='../tag-2026-12-04.html'><span>Fr 04.12., 16:12 Uhr<small>5 QQQ 655 Puts 0DTE: kein Optionspreis zum Einstieg. NQ-Trade dazu −256 $</small></span><b class='betrag '>ohne Preis</b></a></li><li><a href='../tag-2026-12-03.html'><span>Do 03.12., 15:39 Uhr<small>5 QQQ 666 Calls, gekauft zu 3,38 $, verkauft zu 3,87 $. NQ-Trade dazu +250 $</small></span><b class='betrag gut'>+202 $</b></a></li><li><a href='../tag-2026-12-02.html'><span>Mi 02.12., 16:28 Uhr<small>5 QQQ 664 Puts, gekauft zu 2,51 $, verkauft zu 2,82 $. NQ-Trade dazu +586 $</small></span><b class='betrag gut'>+122 $</b></a></li><li><a href='../tag-2026-11-27.html'><span>Fr 27.11., 15:54 Uhr<small>5 QQQ 640 Puts, gekauft zu 3,19 $, verkauft zu 2,80 $. NQ-Trade dazu −173 $</small></span><b class='betrag schlecht'>−231 $</b></a></li></ul><details id='trades-aelter'><summary>Ältere Trades (17 weitere)</summary><ul class='wege'><li><a href='../tag-2026-11-27.html'><span>Fr 27.11., 15:45 Uhr<small>5 QQQ 640 Puts, gekauft zu 3,15 $, verkauft zu 3,15 $. NQ-Trade dazu +280 $</small></span><b class='betrag schlecht'>−38 $</b></a></li><li><a href='../tag-2026-11-19.html'><span>Do 19.11., 16:09 Uhr<small>5 QQQ 673 Puts, gekauft zu 4,42 $, verkauft zu 4,90 $. NQ-Trade dazu +94 $</small></span><b class='betrag gut'>+187 $</b></a></li><li><a href='../tag-2026-11-19.html'><span>Do 19.11., 15:48 Uhr<small>5 QQQ 675 Puts, gekauft zu 5,38 $, verkauft zu 4,19 $. NQ-Trade dazu −185 $</small></span><b class='betrag schlecht'>−649 $</b></a></li><li><a href='../tag-2026-11-16.html'><span>Mo 16.11., 15:49 Uhr<small>5 QQQ 670 Puts, gekauft zu 3,81 $, verkauft zu 3,26 $. NQ-Trade dazu −252 $</small></span><b class='betrag schlecht'>−317 $</b></a></li><li><a href='../tag-2026-11-12.html'><span>Do 12.11., 16:08 Uhr<small>5 QQQ 685 Calls, gekauft zu 2,97 $, verkauft zu 2,51 $. NQ-Trade dazu −258 $</small></span><b class='betrag schlecht'>−264 $</b></a></li><li><a href='../tag-2026-11-12.html'><span>Do 12.11., 15:54 Uhr<small>5 QQQ 687 Calls, gekauft zu 3,38 $, verkauft zu 3,08 $. NQ-Trade dazu −258 $</small></span><b class='betrag schlecht'>−189 $</b></a></li><li><a href='../tag-2026-11-11.html'><span>Mi 11.11., 15:47 Uhr<small>5 QQQ 685 Puts, gekauft zu 2,82 $, verkauft zu 2,43 $. NQ-Trade dazu −196 $</small></span><b class='betrag schlecht'>−228 $</b></a></li><li><a href='../tag-2026-11-10.html'><span>Di 10.11., 16:19 Uhr<small>5 QQQ 678 Calls, gekauft zu 2,63 $, verkauft zu 2,60 $. NQ-Trade dazu +280 $</small></span><b class='betrag schlecht'>−48 $</b></a></li><li><a href='../tag-2026-10-28.html'><span>Mi 28.10., 20:17 Uhr<small>5 QQQ 723 Puts, gekauft zu 2,34 $, verkauft zu 2,62 $. NQ-Trade dazu +270 $</small></span><b class='betrag gut'>+109 $</b></a></li><li><a href='../tag-2026-10-28.html'><span>Mi 28.10., 20:16 Uhr<small>5 QQQ 723 Puts, gekauft zu 2,17 $, verkauft zu 2,31 $. NQ-Trade dazu +280 $</small></span><b class='betrag gut'>+41 $</b></a></li><li><a href='../tag-2026-10-27.html'><span>Di 27.10., 14:38 Uhr<small>5 QQQ 716 Calls, gekauft zu 2,61 $, verkauft zu 3,16 $. NQ-Trade dazu +250 $</small></span><b class='betrag gut'>+240 $</b></a></li><li><a href='../tag-2026-10-26.html'><span>Mo 26.10., 14:55 Uhr<small>5 QQQ 707 Calls, gekauft zu 3,18 $, verkauft zu 2,46 $. NQ-Trade dazu −219 $</small></span><b class='betrag schlecht'>−395 $</b></a></li><li><a href='../tag-2026-10-26.html'><span>Mo 26.10., 14:42 Uhr<small>5 QQQ 708 Calls, gekauft zu 2,76 $, verkauft zu 2,90 $. NQ-Trade dazu +280 $</small></span><b class='betrag gut'>+35 $</b></a></li><li><a href='../tag-2026-10-22.html'><span>Do 22.10., 15:48 Uhr<small>5 QQQ 714 Puts, gekauft zu 3,80 $, verkauft zu 3,03 $. NQ-Trade dazu −173 $</small></span><b class='betrag schlecht'>−426 $</b></a></li><li><a href='../tag-2026-10-22.html'><span>Do 22.10., 15:42 Uhr<small>5 QQQ 714 Puts, gekauft zu 3,17 $, verkauft zu 3,54 $. NQ-Trade dazu +248 $</small></span><b class='betrag gut'>+145 $</b></a></li><li><a href='../tag-2026-10-19.html'><span>Mo 19.10., 16:46 Uhr<small>5 QQQ 720 Calls, gekauft zu 2,68 $, verkauft zu 2,38 $. NQ-Trade dazu −204 $</small></span><b class='betrag schlecht'>−182 $</b></a></li><li><a href='../tag-2026-10-19.html'><span>Mo 19.10., 16:17 Uhr<small>5 QQQ 720 Calls, gekauft zu 2,36 $, verkauft zu 2,74 $. NQ-Trade dazu +275 $</small></span><b class='betrag gut'>+158 $</b></a></li></ul></details></main><nav class='leiste' aria-label='Bereiche'><a href='../../index.html'><svg viewBox='0 0 24 24'><path d='M3 11l9-7 9 7'/><path d='M5 10v10h14V10'/><path d='M10 20v-6h4v6'/></svg><span>Übersicht</span></a><a href='../../heute.html'><svg viewBox='0 0 24 24'><path d='M3 17l5-5 4 4 8-8'/><path d='M14 8h6v6'/></svg><span>Heute</span></a><a href='../../backtest.html' class='aktiv' aria-current='true'><svg viewBox='0 0 24 24'><rect x='3' y='3' width='7' height='7' rx='1.5'/><rect x='14' y='3' width='7' height='7' rx='1.5'/><rect x='3' y='14' width='7' height='7' rx='1.5'/><rect x='14' y='14' width='7' height='7' rx='1.5'/></svg><span>Varianten</span></a><a href='../../strategie.html'><svg viewBox='0 0 24 24'><path d='M5 4h11l3 3v13H5z'/><path d='M9 10h7M9 14h7M9 18h4'/></svg><span>Strategie</span></a><a href='../../daten.html'><svg viewBox='0 0 24 24'><ellipse cx='12' cy='6' rx='7' ry='3'/><path d='M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6'/><path d='M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3'/></svg><span>Daten</span></a></nav><div id='tip' role='status' hidden></div><script>(()=>{const D=document,tip=D.getElementById('tip'),lese=new WeakMap();let halten=null,fokus=false;
+function zeigen(x,y,titel,zeilen,finger){tip.replaceChildren();if(titel){const t=D.createElement('div');t.className='tt-t';
+t.textContent=titel;tip.appendChild(t);}for(const z of zeilen){const r=D.createElement('div');r.className='tt-z';
+if(z.f){const k=D.createElement('i');k.style.background=z.f;r.appendChild(k);}const b=D.createElement('b');
+b.textContent=z.w;r.appendChild(b);if(z.n){const s=D.createElement('span');s.textContent=z.n;r.appendChild(s);}
+tip.appendChild(r);}tip.hidden=false;const bw=tip.offsetWidth,bh=tip.offsetHeight;let lx,ly;
+if(finger){lx=x-bw/2;ly=y-bh-28;if(ly<8)ly=y+36;}else{lx=x+14;ly=y+14;if(lx+bw>innerWidth-8)lx=x-bw-14;
+if(ly+bh>innerHeight-8)ly=y-bh-14;}tip.style.left=Math.max(8,Math.min(lx,innerWidth-bw-8))+'px';
 tip.style.top=Math.max(8,ly)+'px';}
-function weg(){tip.hidden=true;}
+function weg(){tip.hidden=true;halten=null;for(const e of D.querySelectorAll('.kreuz,.markierung'))e.style.display='none';}
+function daten(svg,id){let d=lese.get(svg);if(!d){const s=D.getElementById(id);if(!s)return null;
+d=JSON.parse(s.textContent);lese.set(svg,d);}return d;}
 function punkt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;
 return p.matrixTransform(svg.getScreenCTM().inverse());}
 function suche(a,v){let lo=0,hi=a.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(a[m]<v)lo=m;else hi=m;}
 return Math.abs(a[lo]-v)<=Math.abs(a[hi]-v)?lo:hi;}
-for(const svg of document.querySelectorAll('svg[data-linien]')){const d=JSON.parse(
-document.getElementById(svg.dataset.linien).textContent);const kreuz=svg.querySelector('.kreuz');
-svg.addEventListener('pointermove',ev=>{if(ev.target.closest('[data-tip]'))return;const p=punkt(svg,ev);
-if(p.x<d.l||p.x>d.r||!d.x.length){weg();kreuz.style.display='none';return;}const i=suche(d.x,p.x);
-kreuz.setAttribute('x1',d.x[i]);kreuz.setAttribute('x2',d.x[i]);kreuz.style.display='';
-zeigen(ev.clientX,ev.clientY,d.t[i],d.s.map(s=>({w:s.w[i],n:s.n,f:s.f})));});
-svg.addEventListener('pointerleave',()=>{weg();kreuz.style.display='none';});}
-for(const svg of document.querySelectorAll('svg[data-waerme]')){const d=JSON.parse(
-document.getElementById(svg.dataset.waerme).textContent);const m=svg.querySelector('.markierung');
-svg.addEventListener('pointermove',ev=>{const p=punkt(svg,ev);if(p.x<d.x[0]||p.x>d.x[d.x.length-1]||
-p.y<d.y[0]||p.y>d.y[d.y.length-1]){weg();m.style.display='none';return;}let i=0;while(i<d.x.length-2&&p.x>d.x[i+1])i++;
-let j=0;while(j<d.y.length-2&&p.y>d.y[j+1])j++;m.setAttribute('x',d.x[i]);m.setAttribute('y',d.y[j]);
-m.setAttribute('width',d.x[i+1]-d.x[i]-2);m.setAttribute('height',d.y[j+1]-d.y[j]-2);m.style.display='';
-zeigen(ev.clientX,ev.clientY,d.t[i]+' ET, Strike '+d.k[j],[{w:d.w[i][j],n:'GEX (0DTE)'}]);});
-svg.addEventListener('pointerleave',()=>{weg();m.style.display='none';});}
-document.addEventListener('pointermove',ev=>{const el=ev.target.closest?ev.target.closest('[data-tip]'):null;
-if(el){zeigen(ev.clientX,ev.clientY,el.dataset.titel||'',[{w:el.dataset.tip,n:el.dataset.name||''}]);return;}
-if(!ev.target.closest||!ev.target.closest('svg[data-linien],svg[data-waerme]'))weg();});
-document.addEventListener('focusin',ev=>{const el=ev.target.closest?ev.target.closest('[data-tip]'):null;if(!el)return;
-const r=el.getBoundingClientRect();zeigen(r.right,r.top,el.dataset.titel||'',[{w:el.dataset.tip,n:el.dataset.name||''}]);});
-document.addEventListener('focusout',weg);})();</script></body></html>
+function linie(svg,ev,finger){const d=daten(svg,svg.dataset.linien);if(!d||!d.x.length)return weg();
+const p=punkt(svg,ev),k=svg.querySelector('.kreuz');if(!finger&&(p.x<d.l||p.x>d.r))return weg();
+const i=suche(d.x,p.x);k.setAttribute('x1',d.x[i]);k.setAttribute('x2',d.x[i]);k.style.display='block';
+zeigen(ev.clientX,ev.clientY,d.t[i],d.s.map(s=>({w:s.w[i],n:s.n,f:s.f})),finger);}
+function waerme(svg,ev,finger){const d=daten(svg,svg.dataset.waerme);if(!d)return weg();const p=punkt(svg,ev),
+m=svg.querySelector('.markierung');if(p.x<d.x[0]||p.x>d.x[d.x.length-1]||p.y<d.y[0]||p.y>d.y[d.y.length-1])return weg();
+let i=0;while(i<d.x.length-2&&p.x>d.x[i+1])i++;let j=0;while(j<d.y.length-2&&p.y>d.y[j+1])j++;
+m.setAttribute('x',d.x[i]);m.setAttribute('y',d.y[j]);m.setAttribute('width',d.x[i+1]-d.x[i]-1);
+m.setAttribute('height',d.y[j+1]-d.y[j]-1);m.style.display='block';
+zeigen(ev.clientX,ev.clientY,(d.vt||'')+d.t[i]+(d.nt||'')+', '+(d.vk||'')+d.k[j],[{w:d.w[i][j],n:d.n||''}],finger);}
+function treffer(ev,finger){const z=ev.target.closest?ev.target:null;if(!z)return null;
+const t=z.closest('[data-tip]');if(t&&!(finger&&t.closest('a[href]')))return ()=>{weg();zeigen(ev.clientX,ev.clientY,
+t.dataset.titel||'',[{w:t.dataset.tip,n:t.dataset.name||''}],finger);};
+const l=z.closest('svg[data-linien]');if(l)return ()=>linie(l,ev,finger);
+const w=z.closest('svg[data-waerme]');if(w)return ()=>waerme(w,ev,finger);return null;}
+D.addEventListener('pointerdown',ev=>{if(ev.pointerType==='mouse')return;const f=treffer(ev,true);if(!f)return weg();f();
+halten=ev.target.closest('svg');});
+D.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse'){const f=treffer(ev,false);if(f)f();else weg();return;}
+if(!halten)return;if(halten.dataset.linien)linie(halten,ev,true);else if(halten.dataset.waerme)waerme(halten,ev,true);});
+D.addEventListener('pointerup',ev=>{if(ev.pointerType!=='mouse')halten=null;});
+D.addEventListener('pointercancel',weg);D.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')weg();});
+addEventListener('scroll',()=>{if(!tip.hidden&&!halten)weg();},{passive:true});
+D.addEventListener('touchstart',()=>{},{passive:true});
+D.addEventListener('focusin',ev=>{const el=ev.target.closest?ev.target.closest('[data-tip]'):null;
+if(!el||!el.matches(':focus-visible'))return;const r=el.getBoundingClientRect();
+zeigen(r.right,r.top,el.dataset.titel||'',[{w:el.dataset.tip,n:el.dataset.name||''}]);fokus=true;});
+D.addEventListener('focusout',()=>{if(fokus){fokus=false;weg();}});
+function masse(){for(const s of D.querySelectorAll('main svg[viewBox]')){const w=s.clientWidth;if(!w)continue;
+s.style.setProperty('--s',Math.max(.35,Math.min(1.15,s.viewBox.baseVal.width/w)).toFixed(3));}
+for(const t of D.querySelectorAll('.tabelle')){if(!t.clientWidth)continue;const breit=t.scrollWidth>t.clientWidth+3;
+t.classList.toggle('wisch',breit);let h=t.previousElementSibling;const da=h&&h.classList.contains('wisch-text');
+if(breit&&!da){h=D.createElement('p');h.className='wisch-text';h.textContent='Tabelle seitlich wischen \u2192';t.before(h);
+t.addEventListener('scroll',()=>t.classList.toggle('ende',t.scrollLeft+t.clientWidth>t.scrollWidth-4),{passive:true});}
+else if(!breit&&da)h.remove();}}
+D.addEventListener('toggle',masse,true);addEventListener('resize',masse);masse();
+window.arMasse=masse;window.arTip={offen:()=>!tip.hidden,weg};})();</script><script>(()=>{const D=document;let geholt=Date.now(),laeuft=false;
+const art=d=>[...d.querySelectorAll('style,script:not([type])')].map(x=>x.textContent).join('|');
+const name=e=>e.dataset.k||e.id||(e.querySelector('summary')||e).textContent.replace(/[0-9]+/g,'#').trim();
+function schluessel(w){const n={},m=new Map();for(const e of w.querySelectorAll('details')){const k=name(e);
+n[k]=(n[k]||0)+1;m.set(k+'/'+n[k],e);}return m;}
+function marken(w){const n={};return [...w.querySelectorAll('h2,h3,summary')].map(e=>{const t=e.textContent.replace(/[0-9]+/g,'#');
+n[t]=(n[t]||0)+1;return [t+'/'+n[t],e];});}
+function anker(){for(const [k,e] of marken(D.querySelector('main'))){const r=e.getBoundingClientRect();
+if(r.height&&r.top>=60)return {k,y:r.top};}return null;}
+async function holen(){if(laeuft)return;laeuft=true;try{const r=await fetch(location.pathname+location.search,{cache:'no-store'});
+if(!r.ok)throw 0;const n=new DOMParser().parseFromString(await r.text(),'text/html'),neu=n.querySelector('main'),
+alt=D.querySelector('main');geholt=Date.now();if(!neu||!alt)throw 0;if(art(n)!==art(D)){location.reload();return;}
+const s=n.querySelector('.stand'),a=D.querySelector('.stand');if(s&&a)a.textContent=s.textContent;
+D.body.dataset.neu=n.body.dataset.neu||'';if(window.arTip&&arTip.offen())arTip.weg();
+const offen=schluessel(alt),wo=anker(),breit=[...alt.querySelectorAll('.anker,.segmente,.tabelle')].map(e=>e.scrollLeft);
+for(const [k,e] of schluessel(neu))if(offen.has(k))e.open=offen.get(k).open;
+alt.replaceWith(neu);einrichten();[...neu.querySelectorAll('.anker,.segmente,.tabelle')].forEach((e,i)=>{
+if(breit[i])e.scrollLeft=breit[i];});if(wo)for(const [k,e] of marken(neu))
+if(k===wo.k){scrollBy(0,e.getBoundingClientRect().top-wo.y);break;}
+}catch(x){}finally{laeuft=false;}}
+function einrichten(){if(window.arMasse)arMasse();for(const s of D.querySelectorAll('.segmente')){
+const a=s.querySelector('.aktiv');if(a)s.scrollLeft=a.offsetLeft-(s.clientWidth-a.offsetWidth)/2;}}
+function ziel(){const z=location.hash.length>1&&D.getElementById(decodeURIComponent(location.hash.slice(1)));if(!z)return;
+for(let e=z;e;e=e.parentElement)if(e.tagName==='DETAILS')e.open=true;z.scrollIntoView();}
+D.addEventListener('click',async ev=>{const t=ev.target.closest('[data-kopie]');if(!t)return;
+const q=D.getElementById(t.dataset.kopie);if(!q)return;const text=q.textContent,alt=t.textContent;let ok=true;
+try{await navigator.clipboard.writeText(text);}catch(x){const f=D.createElement('textarea');f.value=text;
+f.style.cssText='position:fixed;opacity:0';D.body.appendChild(f);f.select();ok=D.execCommand('copy');f.remove();}
+t.textContent=ok?'Kopiert \u2713':'Bitte Datei \u00f6ffnen';setTimeout(()=>{t.textContent=alt;},2000);});
+D.addEventListener('visibilitychange',()=>{if(!D.hidden&&Date.now()-geholt>60000)holen();});
+addEventListener('pageshow',ev=>{if(ev.persisted)holen();});addEventListener('hashchange',ziel);
+setInterval(()=>{const s=+(D.body.dataset.neu||0);if(s&&!D.hidden&&Date.now()-geholt>=s*1000)holen();},15000);
+einrichten();if(location.hash)ziel();})();</script></body></html>
