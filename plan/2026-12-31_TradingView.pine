@@ -13,7 +13,7 @@ plot(heute and tk == "NDX" ? 27200.0000 : na, "NDX GEX_TOP 27200 (-77 Mio, compo
 plot(heute and tk == "QQQ" ? 665.0000 : na, "QQQ MVC/PUT_WALL 665 (-181 Mio)", color=color.orange, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 667.0000 : na, "QQQ PIVOT 667 (-123 Mio)", color=color.orange, linewidth=3, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 27400.0000 : na, "NDX MVC/GEX_TOP 27400 (-88 Mio)", color=color.orange, linewidth=2, style=plot.style_linebr)
-plot(heute and tk == "NDX" ? 27510.0000 : na, "NDX CALL_WALL/PUT_WALL 27510 (-7 Mio)", color=color.green, linewidth=2, style=plot.style_linebr)
+plot(heute and tk == "NDX" ? 27500.0000 : na, "NDX CALL_WALL/PUT_WALL 27500 (+19 Mio)", color=color.green, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 663.5000 : na, "QQQ CLUSTER 663.5 (-944 Mio, DEX)", color=color.gray, linewidth=1, style=plot.style_linebr)
 plot(heute and tk == "QQQ" ? 675.0000 : na, "QQQ POI 675 (+127 Mio, DEX)", color=color.blue, linewidth=2, style=plot.style_linebr)
 plot(heute and tk == "NDX" ? 27750.0000 : na, "NDX GEX_TOP 27750 (+63 Mio)", color=color.blue, linewidth=2, style=plot.style_linebr)
@@ -53,7 +53,7 @@ if barstate.islast
     if heute and tk == "NDX"
         array.push(marken, label.new(bar_index + 2, 27400.0000, "MVC/GEX_TOP 27400 (-88 Mio)", style=label.style_label_left, color=color.new(color.orange, 85), textcolor=color.orange, size=size.small))
     if heute and tk == "NDX"
-        array.push(marken, label.new(bar_index + 2, 27510.0000, "CALL_WALL/PUT_WALL 27510 (-7 Mio)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
+        array.push(marken, label.new(bar_index + 2, 27500.0000, "CALL_WALL/PUT_WALL 27500 (+19 Mio)", style=label.style_label_left, color=color.new(color.green, 85), textcolor=color.green, size=size.small))
     if heute and tk == "QQQ"
         array.push(marken, label.new(bar_index + 2, 663.5000, "CLUSTER 663.5 (-944 Mio, DEX)", style=label.style_label_left, color=color.new(color.gray, 85), textcolor=color.gray, size=size.small))
     if heute and tk == "QQQ"
